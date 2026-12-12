@@ -9,7 +9,7 @@
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
 - Match startup and every non-final goal now show a short team-lineup presentation with a three-second kickoff countdown; the clock and player control wait until kickoff.
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a kickoff reset/countdown. Match endings now show a win/loss/draw result card, final score, end condition, and the user's goal/shot/pass/tackle/touch summary; rematch resets score, clock, stamina, abilities, replay and match statistics.
-- Training mode suppresses goals and the match clock; optional Easy/Normal/Hard keeper tracks the ball, predicts shots at goal and deflects saveable attempts. Outfield AI can cycle Easy/Normal/Hard profiles affecting decision intervals, pass/shot choices, and pressure thresholds, while retaining the same movement-speed caps.
+- Both teams now have an active match goalkeeper. Each tracks lateral ball movement, predicts incoming shots at its own goal, and can dive/deflect attempts inside its height and reach window; save and interception rules work symmetrically at either end. Training still suppresses goals and the match clock, with a selectable Easy/Normal/Hard practice keeper. Outfield AI can cycle Easy/Normal/Hard profiles affecting decision intervals, pass/shot choices, and pressure thresholds, while retaining the same movement-speed caps.
 - Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
 - Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings, reset-to-default controls, mouse sensitivity, vertical inversion, and live camera FOV; values are stored locally.
 - Three selectable data-driven starter versions with local selection persistence, distinct procedural palette, visible nine-stat cards, and stat-driven movement/acceleration/stamina/shooting/passing/dribbling/control/slide/jump balance.
@@ -18,7 +18,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 31 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
+- `npm test` — 32 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48988722881` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
@@ -27,7 +27,7 @@
 ## Not delivered yet
 
 - Authored celebration animations; final MVP, rewards, and XP/ELO calculations.
-- Formal keeper/player roles and match keeper AI (the current keeper is training-only); more robust tactical passing, marking, interceptions, difficulty-specific bot testing and multiplayer AI synchronization.
+- Authored keeper save/dive animation sets, keeper distribution/restarts, richer outfield roles, and more robust tactical passing, marking/interceptions, difficulty-specific bot testing and multiplayer AI synchronization.
 - Roster expansion beyond the three starters (including distinct version progressions), per-character authored ability kits, unlock/progression conditions, 3D preview stage, and alternate kits.
 - Advanced video/graphics/audio settings, accessibility, account saves, XP/ELO/currency/shop/achievements/friends/profiles.
 - Radmin VPN/LAN networking, authoritative host simulation, reconnect handling, public matchmaking, backend/database.

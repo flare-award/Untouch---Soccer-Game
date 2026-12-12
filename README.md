@@ -2,7 +2,7 @@
 
 An unofficial Blue Lock-inspired football game for **Windows 10 and Windows 11 (64-bit PCs)**. The playable Three.js match runs inside a native desktop window packaged with Electron. This project targets desktop PCs; it is **not a phone game**.
 
-The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training, optional goalkeeper, three tactical bot difficulties, a match kickoff and goal replay flow, local result stats plus a persistent offline career record (wins, draws, losses, and goals), and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
+The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training with an optional difficulty-selectable practice keeper, match goalkeepers at both ends, three tactical bot difficulties, a match kickoff and goal replay flow, local result stats plus a persistent offline career record (wins, draws, losses, and goals), and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
 
 ## Install and play on Windows
 
@@ -40,7 +40,7 @@ A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied 
 - `src/main.js` — Three.js scene, input, player/AI/ball simulation, HUD wiring
 - `src/rules.js` — deterministic match and shot rules shared by simulation and tests
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
-- `src/keeperRules.js` — training keeper shot-intercept and save-window rules
+- `src/keeperRules.js` — mirrored goal-line interception and save-window rules for both match keepers and the practice keeper
 - `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
 - `src/settings.js` — validated control-binding map and local settings schema
 - `assets/data/` — starter roster and bot difficulty tuning
