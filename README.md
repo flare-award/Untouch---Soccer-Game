@@ -1,58 +1,53 @@
 # BLUE LOCK: EGOIST PROJECT
 
-An unofficial, original-mechanics Blue Lock-inspired football game. This repository contains a **playable, installable browser game (PWA)** with a Three.js 3D local football match and mobile touch controls: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, three outfield-bot decision profiles, a pause-menu settings panel with working key rebinding and camera preferences, and a goal sequence with celebration, recorded local replay, and kickoff reset.
+An unofficial Blue Lock-inspired football game for **Windows 10 and Windows 11 (64-bit PCs)**. The playable Three.js match runs inside a native desktop window packaged with Electron. This project targets desktop PCs; it is **not a phone game**.
 
-> **Honest status:** this is the first playable foundation, not the complete online game in the design brief. There is no Windows EXE, standalone launcher/updater, online matchmaking, account backend, account progression, full roster/version selection, formal match keeper role, or production animation/audio yet. The limitations and next milestones are documented in [`docs/STATUS.md`](docs/STATUS.md). No buttons are presented as working when they are not.
+The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training, optional goalkeeper, three tactical bot difficulties, a match kickoff and goal replay flow, local result stats, and remappable controls/settings. Online play, accounts and progression are not implemented yet.
 
-## Run it
+## Install and play on Windows
 
-Requirements: Node.js 20+ and npm. The original environment did not include Godot or .NET, so this first milestone uses Vite + Three.js rather than shipping an unbuildable engine project. Fonts are bundled from npm; runtime does not require a third-party CDN.
+A Windows installer (`.exe`) is produced by the Windows packaging workflow. Download **BLUE-LOCK-EGOIST-0.1.0-x64.exe** from its GitHub Actions run artifact or from the project release when one is published. Run the installer and follow its prompts; it creates Start Menu and Desktop shortcuts. The matching `.zip` build is portable and can be extracted and run without installing.
 
-```sh
-npm install
-npm run dev
+> The development machine for this checkout runs Linux. Windows installers are built on a hosted Windows runner rather than being falsely labelled as locally tested Windows executables. The project also provides a portable Windows archive build for verification.
+
+## Build from source
+
+Requirements: Node.js 22 and npm.
+
+```powershell
+npm ci
+npm test
+npm run package:windows
 ```
 
-Open the URL printed by Vite. To install the game, open its HTTPS address in a supported browser and choose **Install Game** in the pause menu (or use the browser's install/add-to-home-screen command); on iOS Safari, use **Share → Add to Home Screen**. The installable app caches its production build for offline play after its first successful load. Mobile builds include a virtual joystick, touch aiming, and on-screen action buttons. A native Windows `.exe` is not included; this is an installable PWA, not an OS-specific installer. For a production static build:
-
-```sh
-npm run test
-npm run build
-npm run preview
-```
+The installer and portable archive are written to `release/`. To develop the game UI in a browser, use `npm run dev`; to launch the Electron desktop shell on a machine with a graphical desktop, run `npm run desktop`.
 
 ## Controls
 
-- **W A S D** move; **Shift** sprint (consumes stamina)
-- **Mouse** aim; click the game to capture the pointer; **Esc** releases it/pauses
-- **Hold/release left mouse** charge and strike (stronger when aimed toward goal)
-- **Right mouse** quick tap dribbles; hold and release passes
-- **Space** jump; **Q** forward dash; **Ctrl** slide/tackle
-- **C** or mouse wheel pop the ball up
+- **W A S D** move; **Shift** sprint (uses stamina)
+- **Mouse** aim; click the game window to capture the pointer; **Esc** pauses/releases it
+- **Hold/release left mouse** charge and strike; **right mouse** quick-dribbles on tap or passes when held
+- **Space** jump; **Q** forward dash; **Ctrl** slide/tackle; **C** or mouse wheel pops the ball up
 - **R** Field Vision; **T** Burst Step; **F** Curve Drive; **G** First Touch
-- **V** switch between first- and third-person camera; **hold Tab** opens the live roster and G/S/P/T stat board
-- In the lower-right HUD, **Training** disables the match clock and goal scoring; **Keeper** cycles OFF/EASY/NORMAL/HARD and enables a training keeper; **Bot AI** cycles EASY/NORMAL/HARD tactical decisions at shared movement speeds; **Reset Ball** returns the ball to midfield.
+- **V** switch camera; **hold Tab** to open the match roster and player-stat board
+- The HUD buttons control training, its optional goalkeeper, bot difficulty, and ball reset.
 
-Click the player card on the left to open character selection; your choice is saved locally and affects in-match attributes. Click the field to capture mouse aim. A short team-lineup card precedes the opening kickoff and each post-goal restart. A standard match lasts six minutes; a tie at zero enters golden-goal overtime, and the final screen reports your match stats before a clean rematch. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Pause with **Esc**, then choose **Settings** to remap keyboard/mouse actions, reset controls, adjust mouse sensitivity, invert vertical look, or change camera FOV. These preferences are stored locally in this browser.
+A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied scores enter golden-goal overtime. Goals trigger a replay, and the result screen records your local match stats. Pause with **Esc** to change mouse sensitivity, invert vertical look, camera FOV, or keyboard/mouse bindings. Preferences remain local to the Windows user account.
 
 ## Repository layout
 
+- `electron/main.cjs`, `electron/preload.cjs` — locked-down native window shell
 - `src/main.js` — Three.js scene, input, player/AI/ball simulation, HUD wiring
 - `src/rules.js` — deterministic match and shot rules shared by simulation and tests
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
-- `src/keeperRules.js` — training keeper shot-intercept prediction and save-window rules
+- `src/keeperRules.js` — training keeper shot-intercept and save-window rules
 - `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
-- `src/settings.js` — validated keybinding map and local settings schema
-- `assets/data/balance/bots.json` — local AI decision difficulty tuning
-- `assets/data/characters.json` — starter data-driven roster; prototype ratings/abilities are not canon assertions
-- `tests/` — Node test suite for deterministic match/shot rules
-- `docs/` — architecture, status, networking and build notes
-- `.github/workflows/` — CI and web-client release archive workflow
-
-## Build and publishing
-
-GitHub Actions runs tests and a production web build on pushes and pull requests. A `v*` tag publishes the built **web client archive**. That release is not a Windows installer or launcher. Windows packaging/launcher publication is a later milestone and is intentionally not claimed here.
+- `src/settings.js` — validated control-binding map and local settings schema
+- `assets/data/` — starter roster and bot difficulty tuning
+- `tests/` — Node test suite
+- `docs/` — architecture, status, networking and Windows build notes
+- `.github/workflows/windows-desktop.yml` — Windows installer/portable build pipeline
 
 ## Project note
 
-This is an unofficial fan project and is not affiliated with or endorsed by the creators or rights holders of Blue Lock. All prototype geometry, mechanics, interface, and code are original; character names are used for fan-project identification. Replace the procedural character models and add licensed/owned assets only when rights permit.
+This is an unofficial fan project and is not affiliated with or endorsed by the creators or rights holders of Blue Lock. All prototype geometry, mechanics, interface, and code are original; character names are used for fan-project identification. Replace procedural models and add licensed/owned assets only when rights permit.

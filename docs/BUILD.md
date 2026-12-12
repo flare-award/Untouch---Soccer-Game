@@ -1,27 +1,31 @@
-# Build and run
+# Windows 10/11 build and run
 
-## Prerequisites
+## Target
 
-- Node.js 20 or newer
-- npm 10 (or a compatible npm release)
-
-Godot 4 .NET and `dotnet` were not detected when this milestone was started.
+The supported release target is a **Windows 10/11 x64 desktop application**. Electron provides the native window; Vite bundles the Three.js game as local files. At runtime the game needs no browser, internet connection, web account, server, or installed Node.js.
 
 ## Development
 
-```sh
-npm install
+Requirements: Node.js 22 and npm.
+
+```powershell
+npm ci
+npm test
 npm run dev
 ```
 
-Vite binds to `0.0.0.0` so its development preview can be reached by the Arena browser.
+`npm run dev` starts Vite for rapid UI iteration and the Arena live preview. It is a developer preview, not the intended phone/browser release. Run `npm run desktop` to build the relative-asset bundle and launch the native shell on a development machine with a graphical desktop.
 
-## Tests and production bundle
+## Create the Windows installer
 
-```sh
+Run on Windows 10/11 x64:
+
+```powershell
+npm ci
 npm test
-npm run build
-npm run preview
+npm run package:windows
 ```
 
-`dist/` is a static, installable PWA browser build, not a Windows EXE. It includes the web manifest, original PNG app icons, and a generated service worker that precaches the complete production shell for offline launches. Serve the output from HTTPS (or localhost during development); use the in-game pause menu's Install Game command or the browser's install/add-to-home-screen action. Touch controls are included for mobile. The tag workflow archives this browser build only. A future native launcher should download versioned manifests, verify SHA-256 before installation, stage updates separately from user data, and retain rollback; none of those operations exist in this milestone.
+This writes a per-user NSIS installer (`.exe`) plus a portable `.zip` into `release/`. The installer lets users choose its folder and creates Start Menu/Desktop shortcuts. User preferences are kept outside the install folder so reinstalling or updating does not remove them. Build it on Windows or use the hosted Windows workflow; the current Linux sandbox cannot produce or run the native Windows installer.
+
+The `windows-desktop.yml` GitHub Actions workflow builds and uploads both artifacts on branch builds. Version tags additionally publish the installer and portable archive as a GitHub release. The project does not yet sign binaries or provide an auto-updater; Windows SmartScreen may show the normal warning for an unsigned indie build.

@@ -3,7 +3,7 @@
 ## Delivered
 
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
-- Installable PWA shell with custom icons/manifest, production offline precache, browser installation flow, and mobile joystick/aim/action touch controls.
+- Windows desktop application shell using Electron with isolated/sandboxed renderer, a single-instance guard, local/offline game assets, and a 64-bit NSIS/portable package configuration.
 - Single-player 3v3 practice match with support positioning, nearest-player ball chase, defensive pressure, forward support reads, and AI carry/pass/shoot decisions.
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
@@ -17,20 +17,19 @@
 
 ## Verified in this checkout
 
-- `npm test` — 26 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper bounds, roster validity, bot decisions, settings validation, and PWA assets/configuration).
-- `node --check src/main.js` — syntax check passes.
-- `npm run build` — production PWA bundle succeeds and emits a service worker that precaches the index, hashed JS/CSS/font assets, manifest, and icons.
-- Preview smoke test — `/`, manifest, app icon, and service worker each return HTTP 200.
-- The Arena preview host returned HTTP 200 in the previous milestone. Visual/manual play testing remains limited in this headless coding environment, so do not treat build and unit tests as full gameplay QA.
+- `npm test` — 28 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, roster, bot decisions, settings and Windows packaging configuration).
+- `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
+- `npm run build:desktop` — relative-asset desktop bundle succeeds.
+- Windows installer targets and CI workflow are configured; a signed Windows binary and device-level Windows gameplay QA remain outstanding.
 
 ## Not delivered yet
 
-- Pre-match team presentation/countdown; authored celebration animations; final MVP, rewards, and XP/ELO calculations.
+- Authored celebration animations; final MVP, rewards, and XP/ELO calculations.
 - Formal keeper/player roles and match keeper AI (the current keeper is training-only); more robust tactical passing, marking, interceptions, difficulty-specific bot testing and multiplayer AI synchronization.
 - Roster expansion beyond the three starters (including distinct version progressions), per-character authored ability kits, unlock/progression conditions, 3D preview stage, and alternate kits.
 - Advanced video/graphics/audio settings, accessibility, account saves, XP/ELO/currency/shop/achievements/friends/profiles.
 - Radmin VPN/LAN networking, authoritative host simulation, reconnect handling, public matchmaking, backend/database.
-- Standalone Windows build, .NET launcher, signed/verified patch manifest, safe updater/rollback.
+- Signed Windows release, automatic updater/rollback, code-signing certificate, and SmartScreen reputation.
 - Local audio, original animation assets and multiplayer/replay QA on real clients.
 
-The next milestone should keep this playable slice stable while extracting simulation systems and adding integration tests; a LAN/host-authority implementation requires a supported server/network test environment. Current machine has Node.js but no detected Godot or .NET SDK.
+The next milestone should test the packaged installer on real Windows 10 and Windows 11 devices, address any Windows-specific graphics/input issues, and grow the match-role and progression systems. LAN/host-authority play requires a supported server/network test environment.
