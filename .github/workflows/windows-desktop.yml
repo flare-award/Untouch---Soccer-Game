@@ -23,14 +23,17 @@ jobs:
       - name: Package Windows installer and archive
         shell: pwsh
         run: |
+          $env:DEBUG = 'electron-builder'
           npm run package:windows *> windows-package.log
           $packageExit = $LASTEXITCODE
+          $log = Get-Content windows-package.log -Raw
           Get-Content windows-package.log
           if ($packageExit -ne 0) {
-            $log = Get-Content windows-package.log -Raw
-            "### Windows packaging failure`n````text`n$log`n````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
-            $diagnostic = (($log -split "`n" | Select-Object -Last 10) -join ' | ')
-            Write-Output "::error title=Windows packaging diagnostics::$diagnostic"
+            $normalized = $log -replace "`r", "`n"
+            $diagnostic = $normalized.Substring([Math]::Max(0, $normalized.Length - 3500)) -replace "`n", ' | '
+            "### Windows packaging failure`n````text`n$diagnostic`n````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            $annotation = $diagnostic -replace '%', '%25' -replace ':', '%3A' -replace ',', '%2C' -replace "`n", '%0A' -replace "`r", '%0D'
+            Write-Output "::error title=Windows packaging diagnostics::$annotation"
             exit $packageExit
           }
       - uses: actions/upload-artifact@v4
