@@ -52,6 +52,8 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   const workflow = await readFile(new URL('.github/workflows/windows-desktop.yml', root), 'utf8');
   assert.match(workflow, /runs-on: windows-latest/);
   assert.match(workflow, /npm run package:windows/);
+  assert.match(workflow, /actions\/upload-artifact@v7/);
+  assert.match(workflow, /actions\/download-artifact@v8/);
   assert.match(workflow, /release\/\*\.exe/);
   assert.match(workflow, /release\/\*\.zip/);
   assert.match(workflow, /if: startsWith\(github\.ref, 'refs\/tags\/'\)/);
