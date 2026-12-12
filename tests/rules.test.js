@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MATCH_DURATION_SECONDS, hasEarlyWinner, shotSpeed } from '../src/rules.js';
 
-test('practice match starts at three minutes', () => {
-  assert.equal(MATCH_DURATION_SECONDS, 180);
+test('standard match starts at six minutes', () => {
+  assert.equal(MATCH_DURATION_SECONDS, 360);
 });
 
 test('a four-goal lead ends a match regardless of which team leads', () => {

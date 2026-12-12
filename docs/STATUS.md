@@ -1,27 +1,30 @@
 # Milestone status — 2026-12-12
 
-## Delivered in this milestone
+## Delivered
 
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
 - Single-player 3v3 practice match with basic team-positioning AI.
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
-- Third-/first-person camera toggle, mouse-look, running match clock, score, four-goal early win, training clock/goal suppression, reset ball, pause/restart, and HUD.
-- Data catalog starter entries and deterministic rule tests.
+- Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
+- Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a three-second kickoff reset/countdown. End-of-match score/early-win presentation follows the goal replay.
+- Training mode suppresses goals and the match clock; reset ball, pause/restart, minimap, ability cooldown HUD, and local status UI.
+- Starter character data catalog plus deterministic match, shot and replay-buffer tests.
 
 ## Verified in this checkout
 
-- `npm test` — deterministic rules tests.
-- `npm run build` — production browser bundle.
-- Visual/manual play testing is limited by this headless coding environment; do not treat the build check as a claim of a full QA pass.
+- `npm test` — 7 deterministic tests pass (match/shot rules and replay buffer limits/interpolation).
+- `node --check src/main.js` — syntax check passes.
+- `npm run build` — production browser bundle succeeds.
+- The Arena preview host returned HTTP 200 in the previous milestone. Visual/manual play testing remains limited in this headless coding environment, so do not treat build and unit tests as full gameplay QA.
 
 ## Not delivered yet
 
-- Match intro/countdown, goal celebration, true replay recording/playback, golden-goal overtime, match-end rewards.
+- Pre-match team presentation/countdown; authored celebration animations; final MVP, rewards, XP/ELO calculations and result screen.
 - Formal keeper/player roles, keeper AI, expanded bot difficulty and robust tactical passing/defending.
 - Character selection screen, fully data-driven ability definitions, per-character animation/model pipelines, alternate kits.
 - Settings/rebinding, accessibility, save data, XP/ELO/currency/shop/achievements/friends/profiles.
 - Radmin VPN/LAN networking, authoritative host simulation, reconnect handling, public matchmaking, backend/database.
 - Standalone Windows build, .NET launcher, signed/verified patch manifest, safe updater/rollback.
-- Local audio, original animation assets, replay and network performance testing.
+- Local audio, original animation assets and multiplayer/replay QA on real clients.
 
-The next engineering milestones should keep this playable slice stable while extracting gameplay systems into modules, adding simulation tests and a second-client LAN test, then choosing a supported native engine/toolchain if a Windows distributable is required. Current machine has Node.js but no detected Godot or .NET SDK.
+The next milestone should keep this playable slice stable while extracting simulation systems and adding integration tests; a LAN/host-authority implementation requires a supported server/network test environment. Current machine has Node.js but no detected Godot or .NET SDK.
