@@ -7,7 +7,7 @@
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a three-second kickoff reset/countdown. End-of-match score/early-win presentation follows the goal replay.
-- Training mode suppresses goals and the match clock; optional Easy/Normal/Hard keeper tracks the ball, predicts shots at goal and deflects saveable attempts; reset ball, pause/restart, minimap, ability cooldown HUD, and local status UI.
+- Training mode suppresses goals and the match clock; optional Easy/Normal/Hard keeper tracks the ball, predicts shots at goal and deflects saveable attempts; reset ball, pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
 - Three selectable data-driven starter versions with local selection persistence, distinct procedural palette, visible nine-stat cards, and stat-driven movement/acceleration/stamina/shooting/passing/dribbling/control/slide/jump balance.
 - Deterministic tests for match/shot rules, replay buffers, keeper prediction and starter roster validity.
 

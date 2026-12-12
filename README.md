@@ -30,7 +30,7 @@ npm run preview
 - **Space** jump; **Q** forward dash; **Ctrl** slide/tackle
 - **C** or mouse wheel pop the ball up
 - **R** Field Vision; **T** Burst Step; **F** Curve Drive; **G** First Touch
-- **V** switch between first- and third-person camera; **Tab** show a quick match readout
+- **V** switch between first- and third-person camera; **hold Tab** opens the live roster and G/S/P/T stat board
 - In the lower-right HUD, **Training** disables the match clock and goal scoring; **Keeper** cycles OFF/EASY/NORMAL/HARD and enables a training keeper; **Reset Ball** returns the ball to midfield.
 
 Click the player card on the left to open character selection; your choice is saved locally and affects in-match attributes. Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Controls and balance are prototype defaults; rebinding is not implemented yet.
