@@ -27,7 +27,7 @@
 - `npm test` — 44 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
-- Windows Actions run `48993182785` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
+- Windows Actions run `48993973927` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
 - A signed Windows binary and device-level Windows gameplay/install QA remain outstanding.
 
 ## Not delivered yet
