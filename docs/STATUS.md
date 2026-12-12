@@ -13,11 +13,12 @@
 - Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
 - Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings, reset-to-default controls, mouse sensitivity, vertical inversion, and live camera FOV; values are stored locally.
 - Three selectable data-driven starter versions with local selection persistence, distinct procedural palette, visible nine-stat cards, and stat-driven movement/acceleration/stamina/shooting/passing/dribbling/control/slide/jump balance.
-- Deterministic tests for match/shot rules, replay buffers, keeper prediction and starter roster validity.
+- Local career record persisted on the Windows user profile: completed-match W/D/L and goals-for/against totals appear on full-time results; training sessions are excluded. The save schema is sanitized and deterministic tests cover wins, draws, losses and invalid data.
+- Deterministic tests for match/shot rules, replay buffers, keeper prediction, career records and starter roster validity.
 
 ## Verified in this checkout
 
-- `npm test` — 28 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, roster, bot decisions, settings and Windows packaging configuration).
+- `npm test` — 31 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows installer targets and CI workflow are configured; a signed Windows binary and device-level Windows gameplay QA remain outstanding.
