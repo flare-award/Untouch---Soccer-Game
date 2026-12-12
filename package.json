@@ -13,7 +13,7 @@
     "build": "vite build",
     "build:desktop": "vite build --outDir dist-desktop --emptyOutDir",
     "desktop": "npm run build:desktop && electron .",
-    "package:windows": "npm run build:desktop && electron-builder --win nsis zip --x64",
+    "package:windows": "npm run build:desktop && electron-builder --win nsis zip --x64 --publish never",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test"
   },
