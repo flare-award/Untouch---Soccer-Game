@@ -5,7 +5,7 @@
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
 - Windows desktop application shell using Electron with isolated/sandboxed renderer, a single-instance guard, local/offline game assets, and a 64-bit NSIS/portable package configuration.
 - Single-player 3v3 practice match with support positioning, nearest-player ball chase, defensive pressure, forward support reads, and AI carry/pass/shoot decisions.
-- Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
+- Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle with a 1.15-second recovery window that cannot strip possession from a teammate, pop-up, stamina drain/recovery, and four distinct ability effects.
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
 - Match startup and every non-final goal now show a short team-lineup presentation with a three-second kickoff countdown; the clock and player control wait until kickoff.
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a kickoff reset/countdown. Match endings now show a win/loss/draw result card, final score, end condition, and the user's goal/shot/pass/tackle/touch summary; rematch resets score, clock, stamina, abilities, replay and match statistics.
@@ -24,7 +24,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 42 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
+- `npm test` — 44 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48993182785` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
