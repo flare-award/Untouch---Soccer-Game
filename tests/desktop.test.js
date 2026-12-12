@@ -71,10 +71,19 @@ test('live match roster includes both goalkeepers and their save totals', async 
   assert.match(main, /keeper\.matchStats\.saves/);
 });
 
-test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
+test('in-game control hints are generated from the current remappable bindings', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
-  assert.match(html, /<kbd>E<\/kbd> SWITCH/);
+  assert.match(html, /id="control-hints"/);
+  assert.match(main, /function renderControlHints\(\)/);
+  assert.match(main, /key\.textContent=formatBinding\(gameSettings\.bindings\[action\]\)/);
+  assert.match(main, /renderBindings\(\);renderControlHints\(\)/);
+  assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>/);
+});
+
+test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /\[\['switchPlayer'\],'SWITCH'\]/);
   assert.match(main, /gameSettings\.bindings\.switchPlayer/);
   assert.match(main, /switchControlledPlayer\(\)/);
 });
