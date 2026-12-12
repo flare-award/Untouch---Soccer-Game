@@ -82,6 +82,8 @@ test('in-game control hints are generated from the current remappable bindings',
   assert.match(main, /renderBindings\(\);renderControlHints\(\)/);
   assert.match(main, /\[\['camera'\],'CAMERA'\]/);
   assert.ok(main.includes('textContent=formatBinding(gameSettings.bindings[`ability${key}`])'));
+  assert.match(html, /id="pause-hint"/);
+  assert.match(main, /\$\('#pause-hint'\)\.textContent=`\$\{formatBinding\(gameSettings\.bindings\.pause\)\} TO PAUSE`/);
   assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>|V CAMERA/);
 });
 
