@@ -54,6 +54,10 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.match(workflow, /npm run package:windows/);
   assert.match(workflow, /release\/\*\.exe/);
   assert.match(workflow, /release\/\*\.zip/);
+  assert.match(workflow, /if: startsWith\(github\.ref, 'refs\/tags\/'\)/);
+  assert.match(workflow, /gh release create/);
+  assert.match(workflow, /contents: write/);
+  assert.doesNotMatch(workflow, /--prerelease/);
 });
 
 test('the game has no touch-control or phone-install interface', async () => {
