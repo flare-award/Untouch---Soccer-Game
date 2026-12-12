@@ -2,7 +2,7 @@
 
 An unofficial Blue Lock-inspired football game for **Windows 10 and Windows 11 (64-bit PCs)**. The playable Three.js match runs inside a native desktop window packaged with Electron. This project targets desktop PCs; it is **not a phone game**.
 
-The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training with an optional difficulty-selectable practice keeper, match goalkeepers at both ends, three tactical bot difficulties, a match kickoff and goal replay flow, local result stats plus a persistent offline career record (wins, draws, losses, and goals), and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
+The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training with an optional difficulty-selectable practice keeper, match goalkeepers at both ends, three tactical bot difficulties, a match kickoff and goal replay flow, team match-result stats including goalkeeper saves plus a persistent offline career record (wins, draws, losses, and goals), and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
 
 ## Install and play on Windows
 
@@ -32,7 +32,7 @@ The installer and portable archive are written to `release/`. To develop the gam
 - **V** switch camera; **hold Tab** to open the match roster and player-stat board
 - The HUD buttons control training, its optional goalkeeper, bot difficulty, and ball reset.
 
-A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied scores enter golden-goal overtime. Goals trigger a replay, and the result screen records your local match stats. Pause with **Esc** to change mouse sensitivity, invert vertical look, camera FOV, or keyboard/mouse bindings. Preferences remain local to the Windows user account.
+A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied scores enter golden-goal overtime. Goals trigger a replay, and the result screen records your team match stats, including keeper saves. Pause with **Esc** to change mouse sensitivity, invert vertical look, camera FOV, or keyboard/mouse bindings. Preferences remain local to the Windows user account.
 
 ## Repository layout
 
@@ -40,6 +40,7 @@ A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied 
 - `src/main.js` — Three.js scene, input, player/AI/ball simulation, HUD wiring
 - `src/rules.js` — deterministic match and shot rules shared by simulation and tests
 - `src/possession.js` — consistent ball-owner transfer/release bookkeeping across player, AI, and tackle actions
+- `src/matchStats.js` — deterministic squad result aggregation, including goalkeeper saves
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
 - `src/keeperRules.js` — mirrored goal-line interception and save-window rules for both match keepers and the practice keeper
 - `src/botBrain.js` — tactical shot/pass/carry choice, keeper-aware shot lanes, forward-pass targets, and single-chaser defensive assignment
