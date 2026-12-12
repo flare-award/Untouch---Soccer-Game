@@ -62,6 +62,15 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.doesNotMatch(workflow, /--prerelease/);
 });
 
+test('live match roster includes both goalkeepers and their save totals', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.equal(html.split('<span>SV</span>').length - 1, 2);
+  assert.match(main, /keeperRow\(homeKeeper,'TEAM Z'\)/);
+  assert.match(main, /keeperRow\(goalKeeper,'LOCAL AI'\)/);
+  assert.match(main, /keeper\.matchStats\.saves/);
+});
+
 test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
