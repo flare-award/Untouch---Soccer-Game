@@ -1,6 +1,6 @@
 # BLUE LOCK: EGOIST PROJECT
 
-An unofficial, original-mechanics Blue Lock-inspired football game. This repository now contains a **playable browser-based 3D vertical slice**: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, three outfield-bot decision profiles, and a goal sequence with celebration, recorded local replay, and kickoff reset.
+An unofficial, original-mechanics Blue Lock-inspired football game. This repository now contains a **playable browser-based 3D vertical slice**: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, three outfield-bot decision profiles, a pause-menu settings panel with working key rebinding and camera preferences, and a goal sequence with celebration, recorded local replay, and kickoff reset.
 
 > **Honest status:** this is the first playable foundation, not the complete online game in the design brief. There is no Windows EXE, standalone launcher/updater, online matchmaking, account backend, account progression, full roster/version selection, formal match keeper role, or production animation/audio yet. The limitations and next milestones are documented in [`docs/STATUS.md`](docs/STATUS.md). No buttons are presented as working when they are not.
 
@@ -33,7 +33,7 @@ npm run preview
 - **V** switch between first- and third-person camera; **hold Tab** opens the live roster and G/S/P/T stat board
 - In the lower-right HUD, **Training** disables the match clock and goal scoring; **Keeper** cycles OFF/EASY/NORMAL/HARD and enables a training keeper; **Bot AI** cycles EASY/NORMAL/HARD tactical decisions at shared movement speeds; **Reset Ball** returns the ball to midfield.
 
-Click the player card on the left to open character selection; your choice is saved locally and affects in-match attributes. Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Controls and balance are prototype defaults; rebinding is not implemented yet.
+Click the player card on the left to open character selection; your choice is saved locally and affects in-match attributes. Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Pause with **Esc**, then choose **Settings** to remap keyboard/mouse actions, reset controls, adjust mouse sensitivity, invert vertical look, or change camera FOV. These preferences are stored locally in this browser.
 
 ## Repository layout
 
@@ -42,6 +42,7 @@ Click the player card on the left to open character selection; your choice is sa
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
 - `src/keeperRules.js` — training keeper shot-intercept prediction and save-window rules
 - `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
+- `src/settings.js` — validated keybinding map and local settings schema
 - `assets/data/balance/bots.json` — local AI decision difficulty tuning
 - `assets/data/characters.json` — starter data-driven roster; prototype ratings/abilities are not canon assertions
 - `tests/` — Node test suite for deterministic match/shot rules

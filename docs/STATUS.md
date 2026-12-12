@@ -8,13 +8,14 @@
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a three-second kickoff reset/countdown. End-of-match score/early-win presentation follows the goal replay.
 - Training mode suppresses goals and the match clock; optional Easy/Normal/Hard keeper tracks the ball, predicts shots at goal and deflects saveable attempts. Outfield AI can cycle Easy/Normal/Hard profiles affecting decision intervals, pass/shot choices, and pressure thresholds, while retaining the same movement-speed caps.
-- Reset ball, pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
+- Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
+- Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings, reset-to-default controls, mouse sensitivity, vertical inversion, and live camera FOV; values are stored locally.
 - Three selectable data-driven starter versions with local selection persistence, distinct procedural palette, visible nine-stat cards, and stat-driven movement/acceleration/stamina/shooting/passing/dribbling/control/slide/jump balance.
 - Deterministic tests for match/shot rules, replay buffers, keeper prediction and starter roster validity.
 
 ## Verified in this checkout
 
-- `npm test` — 16 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper bounds, roster validity and bot decisions).
+- `npm test` — 21 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper bounds, roster validity, bot decisions and settings validation).
 - `node --check src/main.js` — syntax check passes.
 - `npm run build` — production browser bundle succeeds.
 - The Arena preview host returned HTTP 200 in the previous milestone. Visual/manual play testing remains limited in this headless coding environment, so do not treat build and unit tests as full gameplay QA.
@@ -24,7 +25,7 @@
 - Pre-match team presentation/countdown; authored celebration animations; final MVP, rewards, XP/ELO calculations and result screen.
 - Formal keeper/player roles and match keeper AI (the current keeper is training-only); more robust tactical passing, marking, interceptions, difficulty-specific bot testing and multiplayer AI synchronization.
 - Roster expansion beyond the three starters (including distinct version progressions), per-character authored ability kits, unlock/progression conditions, 3D preview stage, and alternate kits.
-- Settings/rebinding, accessibility, save data, XP/ELO/currency/shop/achievements/friends/profiles.
+- Advanced video/graphics/audio settings, accessibility, account saves, XP/ELO/currency/shop/achievements/friends/profiles.
 - Radmin VPN/LAN networking, authoritative host simulation, reconnect handling, public matchmaking, backend/database.
 - Standalone Windows build, .NET launcher, signed/verified patch manifest, safe updater/rollback.
 - Local audio, original animation assets and multiplayer/replay QA on real clients.

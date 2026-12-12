@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assignBinding, DEFAULT_BINDINGS, formatBinding, sanitizeSettings } from '../src/settings.js';
+
+test('starter controls are unique and include the requested action groups', () => {
+  assert.equal(new Set(Object.values(DEFAULT_BINDINGS)).size, Object.keys(DEFAULT_BINDINGS).length);
+  assert.equal(DEFAULT_BINDINGS.moveForward, 'KeyW');
+  assert.equal(DEFAULT_BINDINGS.abilityG, 'KeyG');
+});
+
+test('rebind rejects duplicate and unsupported mouse assignments', () => {
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'KeyW').reason, 'conflict');
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'Mouse1').reason, 'mouse-not-allowed');
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'notAnAction', 'KeyX').reason, 'unknown-action');
+});
+
+test('rebind accepts a unique key and mouse buttons for ball actions', () => {
+  const movement = assignBinding(DEFAULT_BINDINGS, 'moveForward', 'ArrowUp');
+  assert.equal(movement.ok, true);
+  const shot = assignBinding(movement.bindings, 'shoot', 'Mouse1');
+  assert.equal(shot.ok, true);
+  assert.equal(shot.bindings.shoot, 'Mouse1');
+});
+
+test('settings storage is clamped and invalid duplicate maps safely reset', () => {
+  const safe = sanitizeSettings({ sensitivity: 8, fieldOfView: 22, invertY: 'false' });
+  assert.equal(safe.sensitivity, 2);
+  assert.equal(safe.fieldOfView, 55);
+  assert.equal(safe.invertY, false);
+  const corrupted = sanitizeSettings({ bindings: { moveForward: 'KeyA', moveLeft: 'KeyA' } });
+  assert.deepEqual(corrupted.bindings, DEFAULT_BINDINGS);
+});
+
+test('binding labels are readable', () => {
+  assert.equal(formatBinding('KeyW'), 'W');
+  assert.equal(formatBinding('Mouse0'), 'LMB');
+  assert.equal(formatBinding('ControlLeft'), 'LEFT CTRL');
+});
