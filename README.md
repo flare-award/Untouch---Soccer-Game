@@ -1,6 +1,6 @@
 # BLUE LOCK: EGOIST PROJECT
 
-An unofficial, original-mechanics Blue Lock-inspired football game. This repository now contains a **playable browser-based 3D vertical slice**: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, three outfield-bot decision profiles, a pause-menu settings panel with working key rebinding and camera preferences, and a goal sequence with celebration, recorded local replay, and kickoff reset.
+An unofficial, original-mechanics Blue Lock-inspired football game. This repository contains a **playable, installable browser game (PWA)** with a Three.js 3D local football match and mobile touch controls: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, three outfield-bot decision profiles, a pause-menu settings panel with working key rebinding and camera preferences, and a goal sequence with celebration, recorded local replay, and kickoff reset.
 
 > **Honest status:** this is the first playable foundation, not the complete online game in the design brief. There is no Windows EXE, standalone launcher/updater, online matchmaking, account backend, account progression, full roster/version selection, formal match keeper role, or production animation/audio yet. The limitations and next milestones are documented in [`docs/STATUS.md`](docs/STATUS.md). No buttons are presented as working when they are not.
 
@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open the URL printed by Vite. For a production static build:
+Open the URL printed by Vite. To install the game, open its HTTPS address in a supported browser and choose **Install Game** in the pause menu (or use the browser's install/add-to-home-screen command); on iOS Safari, use **Share → Add to Home Screen**. The installable app caches its production build for offline play after its first successful load. Mobile builds include a virtual joystick, touch aiming, and on-screen action buttons. A native Windows `.exe` is not included; this is an installable PWA, not an OS-specific installer. For a production static build:
 
 ```sh
 npm run test

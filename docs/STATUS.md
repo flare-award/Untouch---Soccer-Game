@@ -3,6 +3,7 @@
 ## Delivered
 
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
+- Installable PWA shell with custom icons/manifest, production offline precache, browser installation flow, and mobile joystick/aim/action touch controls.
 - Single-player 3v3 practice match with support positioning, nearest-player ball chase, defensive pressure, forward support reads, and AI carry/pass/shoot decisions.
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
@@ -15,9 +16,10 @@
 
 ## Verified in this checkout
 
-- `npm test` — 21 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper bounds, roster validity, bot decisions and settings validation).
+- `npm test` — 24 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper bounds, roster validity, bot decisions, settings validation, and PWA assets/configuration).
 - `node --check src/main.js` — syntax check passes.
-- `npm run build` — production browser bundle succeeds.
+- `npm run build` — production PWA bundle succeeds and emits a service worker that precaches the index, hashed JS/CSS/font assets, manifest, and icons.
+- Preview smoke test — `/`, manifest, app icon, and service worker each return HTTP 200.
 - The Arena preview host returned HTTP 200 in the previous milestone. Visual/manual play testing remains limited in this headless coding environment, so do not treat build and unit tests as full gameplay QA.
 
 ## Not delivered yet

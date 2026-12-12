@@ -2,7 +2,7 @@
 
 ## Current runtime
 
-The prototype is a static browser application. Vite handles development/build; Three.js owns the scene graph/rendering; the simulation currently advances from one `requestAnimationFrame` loop. The browser is the local authority: player input, bot behavior, ball movement and goals are calculated in the same client. This is suitable for a local vertical slice only; it is not an anti-cheat or multiplayer architecture.
+The prototype is an installable static PWA. Vite handles development/build and generates the production precache service worker; the web manifest and custom raster icons define the install shell. Three.js owns the scene graph/rendering; the simulation currently advances from one `requestAnimationFrame` loop. Touch devices use a virtual joystick and action overlay. The browser is the local authority: player input, bot behavior, ball movement and goals are calculated in the same client. This is suitable for a local vertical slice only; it is not an anti-cheat or multiplayer architecture.
 
 - **Presentation:** `index.html`, `src/style.css`, Three.js scene/HUD in `src/main.js`.
 - **Simulation:** user input, movement, bot steering, collision/possession and ball integration in `src/main.js`.

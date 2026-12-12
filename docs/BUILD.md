@@ -24,4 +24,4 @@ npm run build
 npm run preview
 ```
 
-`dist/` is a static browser build. It is **not** a Windows EXE. The tag workflow archives this browser build only. A future native launcher should download versioned manifests, verify SHA-256 before installation, stage updates separately from user data, and retain rollback; none of those operations exist in this milestone.
+`dist/` is a static, installable PWA browser build, not a Windows EXE. It includes the web manifest, original PNG app icons, and a generated service worker that precaches the complete production shell for offline launches. Serve the output from HTTPS (or localhost during development); use the in-game pause menu's Install Game command or the browser's install/add-to-home-screen action. Touch controls are included for mobile. The tag workflow archives this browser build only. A future native launcher should download versioned manifests, verify SHA-256 before installation, stage updates separately from user data, and retain rollback; none of those operations exist in this milestone.
