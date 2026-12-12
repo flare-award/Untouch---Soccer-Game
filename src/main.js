@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { canSlide, canTacklePossession, KICKOFF_COUNTDOWN_SECONDS, MATCH_DURATION_SECONDS, getMatchOutcome, hasEarlyWinner, shotSpeed, SLIDE_COOLDOWN_SECONDS, SLIDE_DURATION_SECONDS, SLIDE_STAMINA_COST } from './rules.js';
 import { ReplayBuffer, sampleReplayFrames } from './replayBuffer.js';
 import { formatCareerRecord, recordCareerMatch, sanitizeCareer } from './career.js';
-import { isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from './keeperRules.js';
+import { getKeeperSaveReach, isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from './keeperRules.js';
 import characterCatalog from '../assets/data/characters.json';
 import botBalance from '../assets/data/balance/bots.json';
 import { chooseBotAction, chooseDefensiveChaser, choosePassTarget, chooseShotTargetX, getTeamProgress } from './botBrain.js';
@@ -276,7 +276,7 @@ function updateKeeperActor(keeper,dt,settings){const direction=Math.sign(keeper.
   keeper.body.rotation.z=data.keeperDiveTimer>0?data.diveSide*.62*Math.min(1,data.keeperDiveTimer/.16):0;keeper.body.position.y=0;
 }
 function updateKeepers(dt){const level=activeKeeperLevel();if(!level)return;const settings=keeperLevels[level];const active=state.training?[goalKeeper]:[goalKeeper,homeKeeper];for(const keeper of active)if(keeper.root.visible)updateKeeperActor(keeper,dt,settings);}
-function tryKeeperSave(keeper,settings){const data=keeper.root.userData;if(!keeper.root.visible||data.keeperSaveCooldown>0||ball.owner)return false;if(!isKeeperSaveWindow(ball.position,ball.velocity,keeper.root.position.x,keeper.root.position.z,settings.reach))return false;
+function tryKeeperSave(keeper,settings){const data=keeper.root.userData;if(!keeper.root.visible||data.keeperSaveCooldown>0||ball.owner)return false;const reach=getKeeperSaveReach({baseReach:settings.reach,diveActive:data.keeperDiveTimer>0,diveSide:data.diveSide||0,keeperX:keeper.root.position.x,ballX:ball.position.x});if(!isKeeperSaveWindow(ball.position,ball.velocity,keeper.root.position.x,keeper.root.position.z,reach))return false;
   const direction=Math.sign(keeper.root.position.z);ball.position.z=keeper.root.position.z-direction*1.1;ball.velocity.z=-direction*Math.abs(ball.velocity.z)*.72;ball.velocity.x+=keeper.velocity.x*.32;ball.velocity.y=Math.max(1.15,Math.abs(ball.velocity.y)*.38);ball.spin*=.35;ball.lastTouch=keeper;keeper.matchStats.saves++;data.keeperSaveCooldown=.45;data.keeperDiveTimer=.35;data.diveSide=Math.sign(ball.position.x-keeper.root.position.x)||1;toast('KEEPER SAVE · BALL DEFLECTED');return true;
 }
 function tryActiveKeeperSaves(){const level=activeKeeperLevel();if(!level)return false;const settings=keeperLevels[level];const active=state.training?[goalKeeper]:[goalKeeper,homeKeeper];return active.some(keeper=>tryKeeperSave(keeper,settings));}

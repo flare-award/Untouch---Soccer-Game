@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from '../src/keeperRules.js';
+import { getKeeperSaveReach, isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from '../src/keeperRules.js';
 
 test('match keeper level follows the selected Easy, Normal, or Hard bot difficulty', () => {
   assert.equal(keeperLevelForDifficulty(0), 1);
@@ -8,6 +8,13 @@ test('match keeper level follows the selected Easy, Normal, or Hard bot difficul
   assert.equal(keeperLevelForDifficulty(2), 3);
   assert.equal(keeperLevelForDifficulty(-1), 2);
   assert.equal(keeperLevelForDifficulty(1.5), 2);
+});
+
+test('keeper dives extend save reach only toward the committed ball side', () => {
+  assert.equal(getKeeperSaveReach({ baseReach: 1.35, diveActive: false, diveSide: 1, keeperX: 0, ballX: 2 }), 1.35);
+  assert.equal(getKeeperSaveReach({ baseReach: 1.35, diveActive: true, diveSide: 1, keeperX: 0, ballX: 2 }), 2.2);
+  assert.equal(getKeeperSaveReach({ baseReach: 1.35, diveActive: true, diveSide: -1, keeperX: 0, ballX: 2 }), 1.35);
+  assert.equal(getKeeperSaveReach({ baseReach: 1.35, diveActive: true, diveSide: 1, keeperX: 0, ballX: 0 }), 1.35);
 });
 
 test('keeper predicts the ball crossing its line and clamps to goal width', () => {
