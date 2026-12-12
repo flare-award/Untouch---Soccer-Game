@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseBotAction, chooseDefensiveChaser, choosePassTarget, chooseShotTargetX, getTeamProgress } from '../src/botBrain.js';
+import { chooseBotAction, chooseDefensiveChaser, choosePassTarget, chooseShotTargetX, getTeamProgress, shouldBotTackle } from '../src/botBrain.js';
 import botBalance from '../assets/data/balance/bots.json' with { type: 'json' };
 
 const [easy, normal, hard] = botBalance.difficulties;
@@ -22,6 +22,15 @@ test('difficulty changes pass and shot decisions without changing movement speed
   assert.equal(chooseBotAction({ ...caseInput, difficulty: normal }), 'pass');
   assert.equal(easy.moveSpeed, undefined);
   assert.equal(hard.moveSpeed, undefined);
+  assert.ok(hard.tackleCooldown < easy.tackleCooldown);
+});
+
+test('only the close, recovered, sufficiently rested defensive chaser can tackle', () => {
+  assert.equal(shouldBotTackle({ isChaser: true, distance: 2, stamina: 13, cooldown: 0 }), true);
+  assert.equal(shouldBotTackle({ isChaser: false, distance: 0.5, stamina: 100, cooldown: 0 }), false);
+  assert.equal(shouldBotTackle({ isChaser: true, distance: 2.16, stamina: 100, cooldown: 0 }), false);
+  assert.equal(shouldBotTackle({ isChaser: true, distance: 1, stamina: 12, cooldown: 0 }), false);
+  assert.equal(shouldBotTackle({ isChaser: true, distance: 1, stamina: 100, cooldown: 0.1 }), false);
 });
 
 test('defensive pressure assigns one nearest eligible outfielder to the carrier', () => {

@@ -27,6 +27,13 @@ function entityPosition(entity) {
   return entity?.root?.position ?? entity?.position ?? entity;
 }
 
+export function shouldBotTackle({ isChaser, distance, stamina, cooldown }) {
+  return isChaser === true
+    && Number.isFinite(distance) && distance <= 2.15
+    && Number.isFinite(stamina) && stamina >= 13
+    && Number.isFinite(cooldown) && cooldown <= 0;
+}
+
 export function chooseDefensiveChaser({ carrier, defenders }) {
   const origin = entityPosition(carrier);
   if (!origin || !Number.isFinite(origin.x) || !Number.isFinite(origin.z) || !Array.isArray(defenders)) return null;

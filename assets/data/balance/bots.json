@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "note": "Difficulty adjusts decision latency and tactical thresholds only; outfield bots retain the same movement-speed limits.",
+  "note": "Difficulty adjusts decision latency, tactical thresholds, slide-tackle recovery, and match-keeper reaction settings; outfield bots retain the same movement-speed limits.",
   "difficulties": [
-    { "id": "easy", "label": "EASY", "decisionInterval": 0.62, "shotRange": 16, "shotChance": 0.48, "passPressure": 5.5, "passChance": 0.52, "pressureScale": 0.78, "shotSpread": 0.16 },
-    { "id": "normal", "label": "NORMAL", "decisionInterval": 0.40, "shotRange": 21, "shotChance": 0.66, "passPressure": 8, "passChance": 0.68, "pressureScale": 1, "shotSpread": 0.10 },
-    { "id": "hard", "label": "HARD", "decisionInterval": 0.27, "shotRange": 24, "shotChance": 0.78, "passPressure": 10, "passChance": 0.80, "pressureScale": 1.18, "shotSpread": 0.06 }
+    { "id": "easy", "label": "EASY", "decisionInterval": 0.62, "shotRange": 16, "shotChance": 0.48, "passPressure": 5.5, "passChance": 0.52, "pressureScale": 0.78, "tackleCooldown": 2.8, "shotSpread": 0.16 },
+    { "id": "normal", "label": "NORMAL", "decisionInterval": 0.40, "shotRange": 21, "shotChance": 0.66, "passPressure": 8, "passChance": 0.68, "pressureScale": 1, "tackleCooldown": 2.2, "shotSpread": 0.10 },
+    { "id": "hard", "label": "HARD", "decisionInterval": 0.27, "shotRange": 24, "shotChance": 0.78, "passPressure": 10, "passChance": 0.80, "pressureScale": 1.18, "tackleCooldown": 1.7, "shotSpread": 0.06 }
   ]
 }
