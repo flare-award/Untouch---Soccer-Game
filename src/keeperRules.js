@@ -1,3 +1,9 @@
+export function keeperLevelForDifficulty(difficultyIndex) {
+  return Number.isInteger(difficultyIndex) && difficultyIndex >= 0 && difficultyIndex <= 2
+    ? difficultyIndex + 1
+    : 2;
+}
+
 export function predictKeeperIntercept(position, velocity, keeperZ, maxTime = 1.8, halfWidth = 3.25) {
   const goalDirection = Math.sign(keeperZ);
   if (!goalDirection || velocity.z * goalDirection <= 1 || position.z * goalDirection <= 17) return null;

@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isKeeperSaveWindow, predictKeeperIntercept } from '../src/keeperRules.js';
+import { isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from '../src/keeperRules.js';
+
+test('match keeper level follows the selected Easy, Normal, or Hard bot difficulty', () => {
+  assert.equal(keeperLevelForDifficulty(0), 1);
+  assert.equal(keeperLevelForDifficulty(1), 2);
+  assert.equal(keeperLevelForDifficulty(2), 3);
+  assert.equal(keeperLevelForDifficulty(-1), 2);
+  assert.equal(keeperLevelForDifficulty(1.5), 2);
+});
 
 test('keeper predicts the ball crossing its line and clamps to goal width', () => {
   const result = predictKeeperIntercept({ x: 1, y: 0.5, z: -20 }, { x: 2, y: 0, z: -4 }, -32, 4, 3);
