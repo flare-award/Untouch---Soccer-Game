@@ -92,6 +92,11 @@ test('player switching is exposed in the desktop HUD and wired to the remappable
   assert.match(main, /switchControlledPlayer\(\)/);
 });
 
+test('losing desktop window focus clears held input and cancels charged actions', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /window\.addEventListener\('blur',\(\)=>\{keys\.clear\(\);cancelChargedActions\(\);showMatchTable\(false\);\}\)/);
+});
+
 test('the game has no touch-control or phone-install interface', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
