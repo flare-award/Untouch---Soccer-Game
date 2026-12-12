@@ -97,6 +97,11 @@ test('losing desktop window focus clears held input and cancels charged actions'
   assert.match(main, /window\.addEventListener\('blur',\(\)=>\{keys\.clear\(\);cancelChargedActions\(\);showMatchTable\(false\);\}\)/);
 });
 
+test('Escape respects the remapped pause control during play and still backs out of menus', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /if\(e\.code==='Escape'\).*?if\(state\.settingsOpen\)\{closeSettings\(\);return;\}.*?if\(state\.paused\)\{setOverlay\(false\);return;\}if\(e\.code!==gameSettings\.bindings\.pause\)return;/);
+});
+
 test('the game has no touch-control or phone-install interface', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');

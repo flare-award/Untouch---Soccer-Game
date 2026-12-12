@@ -27,6 +27,7 @@ test('rebind rejects values that are not standard keyboard or mouse event codes'
   assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'Key_').reason, 'invalid-code');
   assert.equal(assignBinding(DEFAULT_BINDINGS, 'shoot', 'Mouse9').reason, 'invalid-code');
   assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'Mouse1').reason, 'mouse-not-allowed');
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'moveForward', 'Escape').reason, 'reserved-key');
 });
 
 test('settings storage is clamped and invalid duplicate maps safely reset', () => {
@@ -40,6 +41,8 @@ test('settings storage is clamped and invalid duplicate maps safely reset', () =
   assert.deepEqual(invalidEventCode.bindings, DEFAULT_BINDINGS);
   const unsupportedCode = sanitizeSettings({ bindings: { ...DEFAULT_BINDINGS, abilityR: 'Key_' } });
   assert.deepEqual(unsupportedCode.bindings, DEFAULT_BINDINGS);
+  const reservedCode = sanitizeSettings({ bindings: { ...DEFAULT_BINDINGS, moveForward: 'Escape' } });
+  assert.deepEqual(reservedCode.bindings, DEFAULT_BINDINGS);
 });
 
 test('binding labels are readable', () => {

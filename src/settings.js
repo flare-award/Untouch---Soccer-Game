@@ -43,11 +43,13 @@ const validCode = (code) => typeof code === 'string' && (
   || /^Mouse[0-4]$/.test(code)
 );
 const mouseAllowedFor = (action, code) => !code.startsWith('Mouse') || ['shoot', 'pass'].includes(action);
+const bindingAllowedFor = (action, code) => mouseAllowedFor(action, code) && (code !== 'Escape' || action === 'pause');
 
 export function assignBinding(bindings, action, code) {
   if (!Object.hasOwn(DEFAULT_BINDINGS, action)) return { ok: false, reason: 'unknown-action', bindings };
   if (!validCode(code)) return { ok: false, reason: 'invalid-code', bindings };
   if (!mouseAllowedFor(action, code)) return { ok: false, reason: 'mouse-not-allowed', bindings };
+  if (!bindingAllowedFor(action, code)) return { ok: false, reason: 'reserved-key', bindings };
   const conflict = Object.entries(bindings).find(([otherAction, otherCode]) => otherAction !== action && otherCode === code);
   if (conflict) return { ok: false, reason: 'conflict', conflictingAction: conflict[0], bindings };
   return { ok: true, bindings: { ...bindings, [action]: code } };
@@ -57,7 +59,7 @@ export function sanitizeSettings(value) {
   const source = value && typeof value === 'object' ? value : {};
   const candidate = Object.fromEntries(Object.keys(DEFAULT_BINDINGS).map((action) => [action, source.bindings?.[action] ?? DEFAULT_BINDINGS[action]]));
   const codes = Object.values(candidate);
-  const bindingsAreValid = Object.keys(DEFAULT_BINDINGS).every((action) => validCode(candidate[action]) && mouseAllowedFor(action, candidate[action])) && new Set(codes).size === codes.length;
+  const bindingsAreValid = Object.keys(DEFAULT_BINDINGS).every((action) => validCode(candidate[action]) && bindingAllowedFor(action, candidate[action])) && new Set(codes).size === codes.length;
   return {
     version: 1,
     bindings: bindingsAreValid ? candidate : { ...DEFAULT_BINDINGS },

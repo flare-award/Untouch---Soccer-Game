@@ -236,7 +236,7 @@ function slide(){if(!canSlide({verticalPosition:player.root.position.y,stamina:p
 function onKeyDown(e){
   if(remappingAction){e.preventDefault();if(e.code==='Escape'){remappingAction=null;renderBindings();toast('KEY REMAP CANCELLED');}else applyBinding(remappingAction,e.code);return;}
   if(!state.settingsOpen&&(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)||e.code===gameSettings.bindings.scoreboard||e.code===gameSettings.bindings.freeLook))e.preventDefault();
-  if(e.code==='Escape'){showMatchTable(false);if(state.settingsOpen){closeSettings();return;}if(!$('#character-select-overlay').classList.contains('hidden')){closeCharacterPicker();return;}if(state.finished){setOverlay(true,$('#modal-title').textContent,$('#modal-copy').textContent);return;}setOverlay(!state.paused,'PAUSED','Take a breath. The match is waiting.');return;}
+  if(e.code==='Escape'){showMatchTable(false);if(state.settingsOpen){closeSettings();return;}if(!$('#character-select-overlay').classList.contains('hidden')){closeCharacterPicker();return;}if(state.finished){setOverlay(true,$('#modal-title').textContent,$('#modal-copy').textContent);return;}if(state.paused){setOverlay(false);return;}if(e.code!==gameSettings.bindings.pause)return;}
   if(state.settingsOpen)return;
   if(e.code===gameSettings.bindings.pause){if(state.finished)setOverlay(true,$('#modal-title').textContent,$('#modal-copy').textContent);else setOverlay(!state.paused,'PAUSED','Take a breath. The match is waiting.');return;}
   if(e.code===gameSettings.bindings.scoreboard){if(!state.paused&&!keys.has(e.code)){keys.add(e.code);showMatchTable(true);}return;}
