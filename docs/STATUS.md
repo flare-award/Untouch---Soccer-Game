@@ -14,6 +14,7 @@
 - Ball-owner transitions are centralized so passes, shots, dribbles, pop-ups, tackles, AI kicks, and pickups clear the previous carrier consistently; this prevents stale possession flags after dispossession.
 - Outfield bot shots now target an open lane opposite the active opposing keeper, with aim constrained inside the goal frame; deterministic tests cover left/right mirroring and invalid inputs.
 - Defensive AI now assigns only the nearest eligible bot to press the ball carrier while other defenders retain their cover positions, avoiding multiple CPU players dogpiling one opponent. The selected presser respects the difficulty pressure range; user-controlled outfielders and keepers are not commandeered.
+- In possession, bots now favor an available forward pass over a pressured marginal-range shot, but still take a clear close-range chance. Deterministic tests cover both decisions and failed-pass fallback.
 - Press E to cycle control between the three unique outfielders on the user's team. The controlled player, character name/role, active stamina and ability set, and roster highlight follow the selection; pass targeting and kickoff formations correctly exclude the active player.
 - Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
 - Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings (including player switching), reset-to-default controls, mouse sensitivity, vertical inversion, and live camera FOV; values are stored locally.
@@ -23,7 +24,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 41 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
+- `npm test` — 42 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48992730150` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.

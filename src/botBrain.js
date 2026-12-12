@@ -1,6 +1,9 @@
 export function chooseBotAction({ goalDistance, pressureDistance, openForwardPass, difficulty, shotRoll = 0.5, passRoll = 0.5 }) {
+  const passIsAvailable = openForwardPass && pressureDistance <= difficulty.passPressure && passRoll < difficulty.passChance;
+  const shotIsClear = goalDistance <= difficulty.shotRange * 0.75;
+  if (passIsAvailable && !shotIsClear) return 'pass';
   if (goalDistance <= difficulty.shotRange && shotRoll < difficulty.shotChance) return 'shoot';
-  if (openForwardPass && pressureDistance <= difficulty.passPressure && passRoll < difficulty.passChance) return 'pass';
+  if (passIsAvailable) return 'pass';
   return 'carry';
 }
 

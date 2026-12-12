@@ -9,6 +9,13 @@ test('bot decision selects a shot in range with a successful decision roll', () 
   assert.equal(chooseBotAction({ goalDistance: 14, pressureDistance: 10, openForwardPass: true, difficulty: normal, shotRoll: 0.2, passRoll: 0.2 }), 'shoot');
 });
 
+test('bot prefers a pressured forward pass over a marginal shot but keeps clear close-range chances', () => {
+  const pressured = { goalDistance: 19, pressureDistance: 3, openForwardPass: true, difficulty: normal, shotRoll: 0.1, passRoll: 0.2 };
+  assert.equal(chooseBotAction(pressured), 'pass');
+  assert.equal(chooseBotAction({ ...pressured, goalDistance: 10 }), 'shoot');
+  assert.equal(chooseBotAction({ ...pressured, passRoll: 0.99 }), 'shoot');
+});
+
 test('difficulty changes pass and shot decisions without changing movement speeds', () => {
   const caseInput = { goalDistance: 18, pressureDistance: 7, openForwardPass: true, shotRoll: 0.9, passRoll: 0.6 };
   assert.equal(chooseBotAction({ ...caseInput, difficulty: easy }), 'carry');
