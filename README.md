@@ -31,7 +31,7 @@ npm run preview
 - **C** or mouse wheel pop the ball up
 - **R** Field Vision; **T** Burst Step; **F** Curve Drive; **G** First Touch
 - **V** switch between first- and third-person camera; **Tab** show a quick match readout
-- In the lower-right HUD, **Training** disables the match clock and goal scoring; **Reset Ball** returns the ball to midfield.
+- In the lower-right HUD, **Training** disables the match clock and goal scoring; **Keeper** cycles OFF/EASY/NORMAL/HARD and enables a training keeper; **Reset Ball** returns the ball to midfield.
 
 Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Controls and balance are prototype defaults; rebinding is not implemented yet.
 
@@ -40,6 +40,7 @@ Click the field to capture mouse aim. A standard match lasts six minutes; a tie 
 - `src/main.js` — Three.js scene, input, player/AI/ball simulation, HUD wiring
 - `src/rules.js` — deterministic match and shot rules shared by simulation and tests
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
+- `src/keeperRules.js` — training keeper shot-intercept prediction and save-window rules
 - `assets/data/characters.json` — starter data-driven roster; prototype ratings/abilities are not canon assertions
 - `tests/` — Node test suite for deterministic match/shot rules
 - `docs/` — architecture, status, networking and build notes

@@ -7,12 +7,12 @@
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle, pop-up, stamina drain/recovery, and four distinct ability effects.
 - Third-/first-person camera toggle, mouse-look, six-minute match clock, score, four-goal early win, and golden-goal overtime on a tie.
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a three-second kickoff reset/countdown. End-of-match score/early-win presentation follows the goal replay.
-- Training mode suppresses goals and the match clock; reset ball, pause/restart, minimap, ability cooldown HUD, and local status UI.
+- Training mode suppresses goals and the match clock; optional Easy/Normal/Hard keeper tracks the ball, predicts shots at goal and deflects saveable attempts; reset ball, pause/restart, minimap, ability cooldown HUD, and local status UI.
 - Starter character data catalog plus deterministic match, shot and replay-buffer tests.
 
 ## Verified in this checkout
 
-- `npm test` — 7 deterministic tests pass (match/shot rules and replay buffer limits/interpolation).
+- `npm test` — 10 deterministic tests pass (match/shot rules, replay buffer limits/interpolation, keeper prediction/save bounds).
 - `node --check src/main.js` — syntax check passes.
 - `npm run build` — production browser bundle succeeds.
 - The Arena preview host returned HTTP 200 in the previous milestone. Visual/manual play testing remains limited in this headless coding environment, so do not treat build and unit tests as full gameplay QA.
@@ -20,7 +20,7 @@
 ## Not delivered yet
 
 - Pre-match team presentation/countdown; authored celebration animations; final MVP, rewards, XP/ELO calculations and result screen.
-- Formal keeper/player roles, keeper AI, expanded bot difficulty and robust tactical passing/defending.
+- Formal keeper/player roles and match keeper AI (the current keeper is training-only); expanded outfield bot difficulty and robust tactical passing/defending.
 - Character selection screen, fully data-driven ability definitions, per-character animation/model pipelines, alternate kits.
 - Settings/rebinding, accessibility, save data, XP/ELO/currency/shop/achievements/friends/profiles.
 - Radmin VPN/LAN networking, authoritative host simulation, reconnect handling, public matchmaking, backend/database.

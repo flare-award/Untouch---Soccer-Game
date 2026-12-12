@@ -8,6 +8,7 @@ The prototype is a static browser application. Vite handles development/build; T
 - **Simulation:** user input, movement, bot steering, collision/possession and ball integration in `src/main.js`.
 - **Rules:** `src/rules.js` isolates the six-minute duration, score margin and shot/pass power bounds for unit tests.
 - **Replay:** `src/replayBuffer.js` holds a bounded 10 Hz rolling snapshot window and returns interpolated frame pairs; the local replay applies transforms to the procedural actors and ball.
+- **Training keeper:** `src/keeperRules.js` predicts goal-line interception and validates the save window; difficulty tuning controls bounded reaction intervals, movement speed, and reach.
 - **Content:** `assets/data/characters.json` begins a schema-versioned character catalogue. The present prototype does not yet load this catalogue into selection/UI. Prototype values are illustrative and not assertions of canon.
 
 ## Intended extraction as the project grows
