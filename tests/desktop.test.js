@@ -80,7 +80,9 @@ test('in-game control hints are generated from the current remappable bindings',
   assert.match(main, /function renderControlHints\(\)/);
   assert.match(main, /key\.textContent=formatBinding\(gameSettings\.bindings\[action\]\)/);
   assert.match(main, /renderBindings\(\);renderControlHints\(\)/);
-  assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>/);
+  assert.match(main, /\[\['camera'\],'CAMERA'\]/);
+  assert.ok(main.includes('textContent=formatBinding(gameSettings.bindings[`ability${key}`])'));
+  assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>|V CAMERA/);
 });
 
 test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
