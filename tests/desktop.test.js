@@ -87,6 +87,12 @@ test('in-game control hints are generated from the current remappable bindings',
   assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>|V CAMERA/);
 });
 
+test('all currently mapped keys suppress browser defaults during gameplay', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /Object\.values\(gameSettings\.bindings\)\.includes\(e\.code\)/);
+  assert.match(main, /if\(!state\.settingsOpen&&.*\)e\.preventDefault\(\);/);
+});
+
 test('resetting controls refreshes all HUD shortcuts to their defaults immediately', async () => {
   const main = await readFile(new URL('src/main.js', root), 'utf8');
   assert.match(main, /#reset-bindings'\)\.onclick=\(\)=>\{gameSettings\.bindings=\{\.\.\.DEFAULT_BINDINGS\};remappingAction=null;saveGameSettings\(\);renderBindings\(\);renderControlHints\(\);/);
