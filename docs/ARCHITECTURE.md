@@ -7,7 +7,7 @@ The released target is a Windows 10/11 x64 desktop game. Electron creates the na
 - **Native shell:** `electron/main.cjs` owns the app lifecycle, single-instance behavior and locked-down `BrowserWindow`; `electron/preload.cjs` is the isolated bridge.
 - **Presentation:** `index.html`, `src/style.css`, Three.js scene/HUD in `src/main.js`.
 - **Simulation:** user input, movement, bot steering, possession, collisions and ball integration in `src/main.js`.
-- **Rules:** `src/rules.js` isolates kickoff countdown, match duration, outcome, score margin and shot/pass bounds for unit tests.
+- **Rules/possession:** `src/rules.js` isolates kickoff countdown, match duration, outcome, score margin and shot/pass bounds; `src/possession.js` keeps owner flags consistent on transfers and releases. Both are covered by deterministic tests.
 - **Replay:** `src/replayBuffer.js` stores a bounded 10 Hz local snapshot window and interpolates replay frames.
 - **Goalkeepers:** `src/keeperRules.js` provides mirrored shot-interception and save-window rules for the match keeper at each goal and the optional training keeper. Goalkeeper movement and save reactions are simulated locally in `src/main.js`.
 - **Outfield AI:** `src/botBrain.js` selects among carry/pass/shoot; `assets/data/balance/bots.json` configures tactical decisions without raising bot movement-speed caps.

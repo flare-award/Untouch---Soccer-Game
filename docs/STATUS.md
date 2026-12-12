@@ -11,6 +11,7 @@
 - Goal state flow: eight-second goal interlude, a bounded rolling history of player/ball transforms with interpolated playback (up to 15 seconds), frozen match clock, then a kickoff reset/countdown. Match endings now show a win/loss/draw result card, final score, end condition, and the user's goal/shot/pass/tackle/touch summary; rematch resets score, clock, stamina, abilities, replay and match statistics.
 - Both teams now have an active match goalkeeper. Each tracks lateral ball movement, predicts incoming shots at its own goal, and can dive/deflect attempts inside its height and reach window; save and interception rules work symmetrically at either end. Training still suppresses goals and the match clock, with a selectable Easy/Normal/Hard practice keeper. Outfield AI can cycle Easy/Normal/Hard profiles affecting decision intervals, pass/shot choices, and pressure thresholds, while retaining the same movement-speed caps.
 - User passes now use a deterministic assist to favor available teammates moving into forward space, account for nearby marking, lead a moving receiver slightly, and release the ball toward the selected target. The chooser is tested for both team directions.
+- Ball-owner transitions are centralized so passes, shots, dribbles, pop-ups, tackles, AI kicks, and pickups clear the previous carrier consistently; this prevents stale possession flags after dispossession.
 - Press E to cycle control between the three unique outfielders on the user's team. The controlled player, character name/role, active stamina and ability set, and roster highlight follow the selection; pass targeting and kickoff formations correctly exclude the active player.
 - Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board (goals, shots, passes, touches; ping is correctly marked not applicable for local play).
 - Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings (including player switching), reset-to-default controls, mouse sensitivity, vertical inversion, and live camera FOV; values are stored locally.
@@ -20,7 +21,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 37 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
+- `npm test` — 39 deterministic tests pass (match/shot rules, replay buffer, keeper bounds, career record, roster, bot decisions, settings and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48990609991` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.

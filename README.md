@@ -39,6 +39,7 @@ A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied 
 - `electron/main.cjs`, `electron/preload.cjs` — locked-down native window shell
 - `src/main.js` — Three.js scene, input, player/AI/ball simulation, HUD wiring
 - `src/rules.js` — deterministic match and shot rules shared by simulation and tests
+- `src/possession.js` — consistent ball-owner transfer/release bookkeeping across player, AI, and tackle actions
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
 - `src/keeperRules.js` — mirrored goal-line interception and save-window rules for both match keepers and the practice keeper
 - `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
