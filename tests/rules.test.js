@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MATCH_DURATION_SECONDS, hasEarlyWinner, shotSpeed } from '../src/rules.js';
+import { MATCH_DURATION_SECONDS, getMatchOutcome, hasEarlyWinner, shotSpeed } from '../src/rules.js';
 
 test('standard match starts at six minutes', () => {
   assert.equal(MATCH_DURATION_SECONDS, 360);
@@ -11,6 +11,12 @@ test('a four-goal lead ends a match regardless of which team leads', () => {
   assert.equal(hasEarlyWinner(1, 5), true);
   assert.equal(hasEarlyWinner(4, 1), false);
   assert.equal(hasEarlyWinner(2, 2), false);
+});
+
+test('final match outcome is resolved from either team perspective and supports draws', () => {
+  assert.equal(getMatchOutcome(3, 1), 'home');
+  assert.equal(getMatchOutcome(0, 2), 'away');
+  assert.equal(getMatchOutcome(2, 2), 'draw');
 });
 
 test('charged shot power is clamped and bounded', () => {

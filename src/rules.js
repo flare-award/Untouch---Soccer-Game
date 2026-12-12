@@ -20,3 +20,9 @@ export function shotSpeed(charge, isPass = false, skillMultiplier = 1) {
 export function hasEarlyWinner(homeGoals, awayGoals) {
   return Math.abs(homeGoals - awayGoals) >= EARLY_WIN_GOAL_DIFFERENCE;
 }
+
+export function getMatchOutcome(homeGoals, awayGoals) {
+  if (homeGoals > awayGoals) return 'home';
+  if (awayGoals > homeGoals) return 'away';
+  return 'draw';
+}
