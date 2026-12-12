@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "projectNote": "Unofficial fan project. Gameplay ratings and ability implementations are original prototype balance values, not canon claims.",
+  "characters": [
+    {
+      "id": "isagi-first-selection",
+      "characterId": "yoichi-isagi",
+      "name": "Yoichi Isagi",
+      "version": "First Selection",
+      "arc": "First Selection",
+      "team": "Team Z",
+      "overall": 74,
+      "role": "Forward",
+      "rarity": "Common",
+      "description": "A perceptive forward built for quick reads and decisive movement.",
+      "stats": { "speed": 72, "acceleration": 76, "stamina": 78, "shooting": 74, "passing": 73, "dribbling": 70, "ballControl": 74, "defense": 58, "jump": 68 },
+      "abilities": [
+        { "key": "R", "id": "field-vision", "name": "Field Vision", "cooldownSeconds": 14, "status": "prototype" },
+        { "key": "T", "id": "burst-step", "name": "Burst Step", "cooldownSeconds": 9, "status": "original gameplay abstraction" },
+        { "key": "F", "id": "curve-drive", "name": "Curve Drive", "cooldownSeconds": 11, "status": "original gameplay abstraction" },
+        { "key": "G", "id": "first-touch", "name": "First Touch", "cooldownSeconds": 12, "status": "prototype" }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": { "type": "starter", "available": true }
+    },
+    {
+      "id": "bachira-first-selection",
+      "characterId": "meguru-bachira",
+      "name": "Meguru Bachira",
+      "version": "First Selection",
+      "arc": "First Selection",
+      "team": "Team Z",
+      "overall": 76,
+      "role": "Dribbler",
+      "rarity": "Common",
+      "description": "A creative ball-carrier with a focus on agile changes of direction.",
+      "stats": { "speed": 78, "acceleration": 82, "stamina": 73, "shooting": 68, "passing": 74, "dribbling": 86, "ballControl": 82, "defense": 54, "jump": 72 },
+      "abilities": [],
+      "abilityDataStatus": "Not yet designed; no unsupported canon details asserted.",
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": { "type": "starter", "available": true }
+    },
+    {
+      "id": "kunigami-first-selection",
+      "characterId": "rensuke-kunigami",
+      "name": "Rensuke Kunigami",
+      "version": "First Selection",
+      "arc": "First Selection",
+      "team": "Team Z",
+      "overall": 75,
+      "role": "Power Forward",
+      "rarity": "Common",
+      "description": "A direct attacker prototype trading agility for powerful finishing.",
+      "stats": { "speed": 69, "acceleration": 67, "stamina": 82, "shooting": 86, "passing": 62, "dribbling": 65, "ballControl": 70, "defense": 67, "jump": 80 },
+      "abilities": [],
+      "abilityDataStatus": "Not yet designed; no unsupported canon details asserted.",
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": { "type": "starter", "available": true }
+    }
+  ]
+}
