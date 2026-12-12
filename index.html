@@ -25,7 +25,7 @@
       <div id="goal-banner" class="goal-banner" hidden><small id="goal-kicker">GOAL · REPLAY IN <b id="celebration-countdown">8</b></small><strong id="goal-scorer">EGOIST</strong><span id="goal-detail">A MOMENT OF PURE EGO</span></div>
       <div id="replay-banner" class="replay-banner" hidden><i></i> GOAL REPLAY <span>·</span> LOCAL MATCH RECORDING</div>
       <aside class="left-rail">
-        <div class="player-card"><div class="portrait">01</div><div class="player-info"><strong id="player-name">YOICHI ISAGI</strong><span id="player-role">FORWARD · FIRST SELECTION</span><small>LOCAL PLAY <span>·</span> 3v3 MATCH</small></div></div>
+        <button id="character-open" class="player-card" aria-label="Choose character"><div class="portrait" id="player-portrait">01</div><div class="player-info"><strong id="player-name">YOICHI ISAGI</strong><span id="player-role">FORWARD · FIRST SELECTION</span><small>LOCAL PLAY <span>·</span> 3v3 MATCH</small></div><span class="card-chevron">⌄</span></button>
         <div class="ability-list">
           <div class="ability" data-ability="R"><kbd>R</kbd><div><strong>FIELD VISION</strong><small>Reveal play · 5s</small></div><span class="ability-state">READY</span></div>
           <div class="ability" data-ability="T"><kbd>T</kbd><div><strong>BURST STEP</strong><small>Explosive acceleration</small></div><span class="ability-state">READY</span></div>
@@ -39,6 +39,7 @@
       <div class="bottom-right"><button id="training-reset" class="subtle-button">⟲ &nbsp;RESET BALL</button><button id="keeper-toggle" class="subtle-button">▣ &nbsp;KEEPER: OFF</button><button id="training-toggle" class="subtle-button">◎ &nbsp;TRAINING: OFF</button><span>V CAMERA</span></div>
       <div id="toast" class="toast"></div>
       <div id="overlay" class="overlay hidden"><div class="modal"><div class="modal-eyebrow">BLUE LOCK · MATCH CONTROL</div><h1 id="modal-title">PAUSED</h1><p id="modal-copy">Take a breath. The match is waiting.</p><div class="modal-actions"><button id="resume-button" class="primary-button">RESUME MATCH <span>→</span></button><button id="restart-button" class="secondary-button">RESTART MATCH</button></div><div class="modal-foot"><span>LOCAL BUILD · VERSION 0.1.0</span><span>WASD TO MOVE · MOUSE TO AIM</span></div></div></div>
+      <div id="character-select-overlay" class="overlay hidden"><section class="character-modal" role="dialog" aria-modal="true" aria-labelledby="character-title"><div class="character-modal-top"><div><div class="modal-eyebrow">BLUE LOCK · STARTER ROSTER</div><h1 id="character-title">CHOOSE YOUR EGO</h1></div><button id="character-close" class="icon-button" aria-label="Close character selection">×</button></div><p class="character-intro">Pick a style. Prototype attribute values affect movement, shots, control and stamina.</p><div id="character-options" class="character-options"></div><div id="character-detail" class="character-detail"></div><div class="character-modal-foot"><span>STARTER VERSIONS · LOCAL SELECTION SAVED ON THIS DEVICE</span><button id="character-back" class="secondary-button">BACK TO MATCH</button></div></section></div>
       <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
       <div class="controls-tip">CLICK TO CAPTURE MOUSE <span>·</span> ESC TO PAUSE</div>
     </div>

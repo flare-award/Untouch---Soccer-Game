@@ -25,3 +25,10 @@ test('passes are always slower than full-power shots', () => {
   assert.equal(shotSpeed(1, true), 12.8);
   assert.ok(shotSpeed(1, true) < shotSpeed(1));
 });
+
+test('profile skill changes shot power but remains inside global limits', () => {
+  assert.ok(shotSpeed(0.5, false, 1.15) > shotSpeed(0.5));
+  assert.ok(shotSpeed(0.5, false, 0.85) < shotSpeed(0.5));
+  assert.equal(shotSpeed(1, false, 1.16), 28);
+  assert.equal(shotSpeed(1, true, 1.16), 12.8);
+});

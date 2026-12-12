@@ -1,8 +1,8 @@
 # BLUE LOCK: EGOIST PROJECT
 
-An unofficial, original-mechanics Blue Lock-inspired football game. This repository now contains a **playable browser-based 3D vertical slice**: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, training toggle, and a playable goal sequence with a timed celebration, recorded local replay, and kickoff reset.
+An unofficial, original-mechanics Blue Lock-inspired football game. This repository now contains a **playable browser-based 3D vertical slice**: a small-sided local match against simple AI, an interactive ball, sprint/stamina, charged shots, passing/dribbling, jump/dash/slide, four active abilities, a data-driven starter-character picker whose attributes affect play, local character-choice persistence, training toggle, optional training keeper, and a goal sequence with celebration, recorded local replay, and kickoff reset.
 
-> **Honest status:** this is the first playable foundation, not the complete online game in the design brief. There is no Windows EXE, standalone launcher/updater, online matchmaking, account backend, persistence/progression, character selection, formal keeper role, or production animation/audio yet. The limitations and next milestones are documented in [`docs/STATUS.md`](docs/STATUS.md). No buttons are presented as working when they are not.
+> **Honest status:** this is the first playable foundation, not the complete online game in the design brief. There is no Windows EXE, standalone launcher/updater, online matchmaking, account backend, account progression, full roster/version selection, formal match keeper role, or production animation/audio yet. The limitations and next milestones are documented in [`docs/STATUS.md`](docs/STATUS.md). No buttons are presented as working when they are not.
 
 ## Run it
 
@@ -33,7 +33,7 @@ npm run preview
 - **V** switch between first- and third-person camera; **Tab** show a quick match readout
 - In the lower-right HUD, **Training** disables the match clock and goal scoring; **Keeper** cycles OFF/EASY/NORMAL/HARD and enables a training keeper; **Reset Ball** returns the ball to midfield.
 
-Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Controls and balance are prototype defaults; rebinding is not implemented yet.
+Click the player card on the left to open character selection; your choice is saved locally and affects in-match attributes. Click the field to capture mouse aim. A standard match lasts six minutes; a tie at zero enters golden-goal overtime. Goals trigger an eight-second interlude, replay the recorded player/ball transforms (up to the latest 15 seconds), then use a three-second kickoff countdown. Controls and balance are prototype defaults; rebinding is not implemented yet.
 
 ## Repository layout
 

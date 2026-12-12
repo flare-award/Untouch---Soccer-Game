@@ -7,11 +7,14 @@ export function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-export function shotSpeed(charge, isPass = false) {
+export function shotSpeed(charge, isPass = false, skillMultiplier = 1) {
   const normalized = clamp(charge, 0, 1);
-  return isPass
+  const profileMultiplier = clamp(skillMultiplier, 0.8, 1.16);
+  const base = isPass
     ? PASS_SPEED.minimum + normalized * (PASS_SPEED.maximum - PASS_SPEED.minimum)
     : SHOT_SPEED.minimum + normalized * SHOT_SPEED.chargingPerSecond;
+  const bounds = isPass ? PASS_SPEED : SHOT_SPEED;
+  return clamp(base * profileMultiplier, bounds.minimum, bounds.maximum);
 }
 
 export function hasEarlyWinner(homeGoals, awayGoals) {
