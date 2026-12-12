@@ -29,6 +29,8 @@ jobs:
           if ($packageExit -ne 0) {
             $log = Get-Content windows-package.log -Raw
             "### Windows packaging failure`n````text`n$log`n````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            $diagnostic = (($log -split "`n" | Select-Object -Last 10) -join ' | ')
+            Write-Output "::error title=Windows packaging diagnostics::$diagnostic"
             exit $packageExit
           }
       - uses: actions/upload-artifact@v4
