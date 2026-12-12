@@ -6,7 +6,7 @@ The prototype is an installable static PWA. Vite handles development/build and g
 
 - **Presentation:** `index.html`, `src/style.css`, Three.js scene/HUD in `src/main.js`.
 - **Simulation:** user input, movement, bot steering, collision/possession and ball integration in `src/main.js`.
-- **Rules:** `src/rules.js` isolates the six-minute duration, final home/away/draw outcome, score margin and shot/pass power bounds for unit tests.
+- **Rules:** `src/rules.js` isolates the kickoff countdown, six-minute duration, final home/away/draw outcome, score margin and shot/pass power bounds for unit tests.
 - **Replay:** `src/replayBuffer.js` holds a bounded 10 Hz rolling snapshot window and returns interpolated frame pairs; the local replay applies transforms to the procedural actors and ball.
 - **Training keeper:** `src/keeperRules.js` predicts goal-line interception and validates the save window; difficulty tuning controls bounded reaction intervals, movement speed, and reach.
 - **Outfield AI:** `src/botBrain.js` selects among carry/pass/shoot from pressure, open support and goal distance; `assets/data/balance/bots.json` configures decision timing and thresholds without raising bot movement-speed caps.

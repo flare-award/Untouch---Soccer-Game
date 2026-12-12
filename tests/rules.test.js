@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MATCH_DURATION_SECONDS, getMatchOutcome, hasEarlyWinner, shotSpeed } from '../src/rules.js';
+import { KICKOFF_COUNTDOWN_SECONDS, MATCH_DURATION_SECONDS, getMatchOutcome, hasEarlyWinner, shotSpeed } from '../src/rules.js';
 
 test('standard match starts at six minutes', () => {
   assert.equal(MATCH_DURATION_SECONDS, 360);
+});
+
+test('players get a short countdown before kickoffs begin', () => {
+  assert.equal(KICKOFF_COUNTDOWN_SECONDS, 3);
 });
 
 test('a four-goal lead ends a match regardless of which team leads', () => {
