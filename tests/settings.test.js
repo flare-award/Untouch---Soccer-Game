@@ -6,6 +6,7 @@ test('starter controls are unique and include the requested action groups', () =
   assert.equal(new Set(Object.values(DEFAULT_BINDINGS)).size, Object.keys(DEFAULT_BINDINGS).length);
   assert.equal(DEFAULT_BINDINGS.moveForward, 'KeyW');
   assert.equal(DEFAULT_BINDINGS.abilityG, 'KeyG');
+  assert.equal(DEFAULT_BINDINGS.switchPlayer, 'KeyE');
 });
 
 test('rebind rejects duplicate and unsupported mouse assignments', () => {

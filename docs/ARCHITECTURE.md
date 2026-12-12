@@ -11,7 +11,7 @@ The released target is a Windows 10/11 x64 desktop game. Electron creates the na
 - **Replay:** `src/replayBuffer.js` stores a bounded 10 Hz local snapshot window and interpolates replay frames.
 - **Goalkeepers:** `src/keeperRules.js` provides mirrored shot-interception and save-window rules for the match keeper at each goal and the optional training keeper. Goalkeeper movement and save reactions are simulated locally in `src/main.js`.
 - **Outfield AI:** `src/botBrain.js` selects among carry/pass/shoot; `assets/data/balance/bots.json` configures tactical decisions without raising bot movement-speed caps.
-- **Input/settings:** `src/settings.js` owns validated unique bindings and key labels. Settings and character selection persist in the Electron user's local Chromium profile.
+- **Input/settings:** `src/settings.js` owns validated unique bindings and key labels; `src/teamControl.js` cycles the user's control between eligible outfield teammates. Settings and character selection persist in the Electron user's local Chromium profile.
 - **Packaging:** `electron-builder` creates per-user NSIS setup and portable ZIP targets; `.github/workflows/windows-desktop.yml` runs them on a hosted Windows x64 machine.
 
 The installer and app use only bundled files at runtime. No network, browser, server, account or phone-specific input path is required to play the local match.

@@ -2,7 +2,7 @@ export const DEFAULT_BINDINGS = Object.freeze({
   moveForward: 'KeyW', moveLeft: 'KeyA', moveBackward: 'KeyS', moveRight: 'KeyD',
   sprint: 'ShiftLeft', jump: 'Space', dash: 'KeyQ', slide: 'ControlLeft',
   shoot: 'Mouse0', pass: 'Mouse2', pop: 'KeyC', freeLook: 'AltLeft',
-  scoreboard: 'Tab', pause: 'Escape', camera: 'KeyV',
+  scoreboard: 'Tab', pause: 'Escape', camera: 'KeyV', switchPlayer: 'KeyE',
   abilityR: 'KeyR', abilityT: 'KeyT', abilityF: 'KeyF', abilityG: 'KeyG',
 });
 
@@ -18,7 +18,7 @@ export const CONTROL_LABELS = Object.freeze({
   moveForward: 'Move forward', moveLeft: 'Move left', moveBackward: 'Move backward', moveRight: 'Move right',
   sprint: 'Sprint', jump: 'Jump', dash: 'Forward dash', slide: 'Slide tackle',
   shoot: 'Shoot', pass: 'Pass / quick dribble', pop: 'Pop ball', freeLook: 'Free look',
-  scoreboard: 'Live scoreboard', pause: 'Pause menu', camera: 'Switch camera',
+  scoreboard: 'Live scoreboard', pause: 'Pause menu', camera: 'Switch camera', switchPlayer: 'Switch controlled player',
   abilityR: 'Ability R', abilityT: 'Ability T', abilityF: 'Ability F', abilityG: 'Ability G',
 });
 

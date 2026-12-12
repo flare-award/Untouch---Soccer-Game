@@ -24,7 +24,7 @@ The installer and portable archive are written to `release/`. To develop the gam
 
 ## Controls
 
-- **W A S D** move; **Shift** sprint (uses stamina)
+- **W A S D** move; **E** cycle control between your three outfield players; **Shift** sprint (uses stamina)
 - **Mouse** aim; click the game window to capture the pointer; **Esc** pauses/releases it
 - **Hold/release left mouse** charge and strike; **right mouse** quick-dribbles on tap or passes when held (the pass assist leads an open teammate moving into space)
 - **Space** jump; **Q** forward dash; **Ctrl** slide/tackle; **C** or mouse wheel pops the ball up
@@ -43,6 +43,7 @@ A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied 
 - `src/keeperRules.js` — mirrored goal-line interception and save-window rules for both match keepers and the practice keeper
 - `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
 - `src/settings.js` — validated control-binding map and local settings schema
+- `src/teamControl.js` — deterministic switching among the user's three active outfield players
 - `assets/data/` — starter roster and bot difficulty tuning
 - `tests/` — Node test suite
 - `docs/` — architecture, status, networking and Windows build notes

@@ -60,6 +60,14 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.doesNotMatch(workflow, /--prerelease/);
 });
 
+test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(html, /<kbd>E<\/kbd> SWITCH/);
+  assert.match(main, /gameSettings\.bindings\.switchPlayer/);
+  assert.match(main, /switchControlledPlayer\(\)/);
+});
+
 test('the game has no touch-control or phone-install interface', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
