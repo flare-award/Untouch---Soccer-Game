@@ -5,7 +5,7 @@ import { formatCareerRecord, recordCareerMatch, sanitizeCareer } from './career.
 import { isKeeperSaveWindow, predictKeeperIntercept } from './keeperRules.js';
 import characterCatalog from '../assets/data/characters.json';
 import botBalance from '../assets/data/balance/bots.json';
-import { chooseBotAction, getTeamProgress } from './botBrain.js';
+import { chooseBotAction, choosePassTarget, getTeamProgress } from './botBrain.js';
 import { assignBinding, CONTROL_LABELS, DEFAULT_BINDINGS, DEFAULT_SETTINGS, formatBinding, sanitizeSettings } from './settings.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
@@ -211,9 +211,10 @@ function popBall(height=4.2,speed=3.2){const distance=ball.position.distanceTo(p
 function performDribble(){if(ball.owner!==player){toast('GET CLOSE TO THE BALL');return;}const dir=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));const side=new THREE.Vector3(dir.z,0,-dir.x);let move=dir.clone();if(keys.has(gameSettings.bindings.moveLeft))move.addScaledVector(side,-.65);if(keys.has(gameSettings.bindings.moveRight))move.addScaledVector(side,.65);if(keys.has(gameSettings.bindings.moveBackward))move.addScaledVector(dir,-.7);move.normalize();ball.owner=null;player.hasBall=false;ball.lastTouch=player;ball.position.copy(player.root.position).addScaledVector(move,.98);ball.position.y=.45;ball.velocity.copy(move.multiplyScalar(5.3*(player.stats.dribbling/70))).add(player.velocity.clone().multiplyScalar(.24));ball.velocity.y=.35;state.touches++;player.matchStats.touches++;toast('QUICK TOUCH');}
 function shoot(power,pass=false){if(ball.owner!==player){if(ball.position.distanceTo(player.root.position)>2.25){toast('GET CLOSE TO THE BALL');return;}if(ball.owner)ball.owner.hasBall=false;ball.owner=player;player.hasBall=true;}const dir=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));let strength=shotSpeed(power,pass,pass?player.stats.passing/73:player.stats.shooting/74);const aim=dir.clone();const forwardToGoal=Math.max(0,-dir.z);aim.y=pass?.04:Math.min(.27,.055+forwardToGoal*.17+power*.07);aim.normalize();
   const near=nearestOpponent(player.root.position);let sideCurve=player.effects.curve>0?state.curveInput:0;
-  if(pass){const target=teammates.slice().sort((a,b)=>a.root.position.distanceTo(player.root.position)-b.root.position.distanceTo(player.root.position))[0];if(target){const passDir=target.root.position.clone().sub(player.root.position);passDir.y=0;if(passDir.length()>1)aim.set(passDir.normalize().x,.07,passDir.normalize().z).normalize();}}
+  if(pass){const target=choosePassTarget({passer:player.root.position,teammates,opponents:players.filter(candidate=>candidate.team!==player.team&&!candidate.isKeeper),attackDirection:player.team==='home'?-1:1});if(target){const passDir=target.root.position.clone().addScaledVector(target.velocity,.32).sub(player.root.position);passDir.y=0;if(passDir.length()>1)aim.set(passDir.normalize().x,.07,passDir.normalize().z).normalize();}}
   if(!pass&&state.curveInput===0&&near.distance<10)sideCurve=Math.sign(player.root.position.x-near.player.root.position.x)*.35;
-  if(ball.owner===player){ball.owner=null;player.hasBall=false;}ball.position.copy(player.root.position).addScaledVector(dir,.9);ball.position.y=.8;
+  const launchDirection=pass?new THREE.Vector3(aim.x,0,aim.z).normalize():dir;
+  if(ball.owner===player){ball.owner=null;player.hasBall=false;}ball.position.copy(player.root.position).addScaledVector(launchDirection,.9);ball.position.y=.8;
   ball.velocity.copy(aim.multiplyScalar(strength)).add(player.velocity.clone().multiplyScalar(.25));ball.spin=pass?0:THREE.MathUtils.clamp(sideCurve,-1,1)*(3+power*6);ball.lastTouch=player;
   player.kickTimer=.35;state.touches++;player.matchStats.touches++;if(pass)player.matchStats.passes++;else{state.matchStats.shots++;player.matchStats.shots++;}state.curveInput=0;player.effects.curve=0;toast(pass?'PASS RELEASED':power>.72?'POWER SHOT':'STRIKE');}
 function activateAbility(key){if(player.cooldowns[key]>0)return;

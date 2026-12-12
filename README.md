@@ -26,7 +26,7 @@ The installer and portable archive are written to `release/`. To develop the gam
 
 - **W A S D** move; **Shift** sprint (uses stamina)
 - **Mouse** aim; click the game window to capture the pointer; **Esc** pauses/releases it
-- **Hold/release left mouse** charge and strike; **right mouse** quick-dribbles on tap or passes when held
+- **Hold/release left mouse** charge and strike; **right mouse** quick-dribbles on tap or passes when held (the pass assist leads an open teammate moving into space)
 - **Space** jump; **Q** forward dash; **Ctrl** slide/tackle; **C** or mouse wheel pops the ball up
 - **R** Field Vision; **T** Burst Step; **F** Curve Drive; **G** First Touch
 - **V** switch camera; **hold Tab** to open the match roster and player-stat board

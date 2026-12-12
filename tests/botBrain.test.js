@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseBotAction, getTeamProgress } from '../src/botBrain.js';
+import { chooseBotAction, choosePassTarget, getTeamProgress } from '../src/botBrain.js';
 import botBalance from '../assets/data/balance/bots.json' with { type: 'json' };
 
 const [easy, normal, hard] = botBalance.difficulties;
@@ -15,6 +15,32 @@ test('difficulty changes pass and shot decisions without changing movement speed
   assert.equal(chooseBotAction({ ...caseInput, difficulty: normal }), 'pass');
   assert.equal(easy.moveSpeed, undefined);
   assert.equal(hard.moveSpeed, undefined);
+});
+
+test('pass assist prefers an open progressive teammate over the nearest marked or backward option', () => {
+  const passer = { x: 0, z: 10 };
+  const marked = { id: 'marked', position: { x: 0, z: -2 } };
+  const open = { id: 'open', position: { x: 8, z: 3 } };
+  const backward = { id: 'backward', position: { x: 0, z: 14 } };
+  const outOfRange = { id: 'far', position: { x: 2, z: -30 } };
+  const target = choosePassTarget({
+    passer,
+    teammates: [marked, open, backward, outOfRange],
+    opponents: [{ x: 0, z: -2.5 }, { x: -10, z: 5 }],
+    attackDirection: -1,
+  });
+  assert.equal(target, open);
+});
+
+test('pass assist evaluates forward progress symmetrically for the opposite attacking direction', () => {
+  const target = choosePassTarget({
+    passer: { x: 0, z: -10 },
+    teammates: [{ id: 'forward', x: 3, z: 2 }, { id: 'backward', x: 0, z: -14 }],
+    opponents: [],
+    attackDirection: 1,
+  });
+  assert.equal(target.id, 'forward');
+  assert.equal(choosePassTarget({ passer: null, teammates: [], opponents: [], attackDirection: 0 }), null);
 });
 
 test('team progress increases toward either team’s attacking goal', () => {
