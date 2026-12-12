@@ -8,6 +8,18 @@ export function getTeamProgress(z, attackDirection) {
   return z * attackDirection;
 }
 
+export function chooseShotTargetX({ keeperX = 0, goalHalfWidth = 4.2, keeperReach = 1.3 } = {}) {
+  if (![keeperX, goalHalfWidth, keeperReach].every(Number.isFinite) || goalHalfWidth <= 0 || keeperReach < 0) return 0;
+  const margin = Math.min(0.35, goalHalfWidth * 0.12);
+  const edge = Math.max(0, goalHalfWidth - margin);
+  const lanes = [-edge, -edge * 0.67, 0, edge * 0.67, edge];
+  return lanes.reduce((best, lane) => {
+    const score = Math.abs(lane - keeperX) - Math.abs(lane) * 0.35;
+    const bestScore = Math.abs(best - keeperX) - Math.abs(best) * 0.35;
+    return score > bestScore ? lane : best;
+  }, lanes[0]);
+}
+
 function entityPosition(entity) {
   return entity?.root?.position ?? entity?.position ?? entity;
 }

@@ -42,7 +42,7 @@ A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied 
 - `src/possession.js` — consistent ball-owner transfer/release bookkeeping across player, AI, and tackle actions
 - `src/replayBuffer.js` — bounded 15-second snapshot history and interpolation helpers
 - `src/keeperRules.js` — mirrored goal-line interception and save-window rules for both match keepers and the practice keeper
-- `src/botBrain.js` — tactical shot/pass/carry choice and team-progress helpers
+- `src/botBrain.js` — tactical shot/pass/carry choice, team progress, forward-pass targets, and keeper-aware shot lanes
 - `src/settings.js` — validated control-binding map and local settings schema
 - `src/teamControl.js` — deterministic switching among the user's three active outfield players
 - `assets/data/` — starter roster and bot difficulty tuning

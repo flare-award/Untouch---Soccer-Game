@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseBotAction, choosePassTarget, getTeamProgress } from '../src/botBrain.js';
+import { chooseBotAction, choosePassTarget, chooseShotTargetX, getTeamProgress } from '../src/botBrain.js';
 import botBalance from '../assets/data/balance/bots.json' with { type: 'json' };
 
 const [easy, normal, hard] = botBalance.difficulties;
@@ -41,6 +41,16 @@ test('pass assist evaluates forward progress symmetrically for the opposite atta
   });
   assert.equal(target.id, 'forward');
   assert.equal(choosePassTarget({ passer: null, teammates: [], opponents: [], attackDirection: 0 }), null);
+});
+
+test('bot shot aim targets the side opposite the keeper while staying inside the posts', () => {
+  const leftKeeper = chooseShotTargetX({ keeperX: -1.8 });
+  const rightKeeper = chooseShotTargetX({ keeperX: 1.8 });
+  assert.ok(leftKeeper > 0);
+  assert.ok(rightKeeper < 0);
+  assert.ok(Math.abs(leftKeeper) < 4.2);
+  assert.equal(chooseShotTargetX({ keeperX: NaN }), 0);
+  assert.equal(chooseShotTargetX({ keeperX: 0, goalHalfWidth: -1 }), 0);
 });
 
 test('team progress increases toward either team’s attacking goal', () => {
