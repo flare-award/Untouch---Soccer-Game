@@ -9,6 +9,7 @@ The prototype is a static browser application. Vite handles development/build; T
 - **Rules:** `src/rules.js` isolates the six-minute duration, score margin and shot/pass power bounds for unit tests.
 - **Replay:** `src/replayBuffer.js` holds a bounded 10 Hz rolling snapshot window and returns interpolated frame pairs; the local replay applies transforms to the procedural actors and ball.
 - **Training keeper:** `src/keeperRules.js` predicts goal-line interception and validates the save window; difficulty tuning controls bounded reaction intervals, movement speed, and reach.
+- **Outfield AI:** `src/botBrain.js` selects among carry/pass/shoot from pressure, open support and goal distance; `assets/data/balance/bots.json` configures decision timing and thresholds without raising bot movement-speed caps.
 - **Characters:** `assets/data/characters.json` is imported by the character picker. Three starter profiles drive jersey/hair palette, nine visible attributes, and movement/control/shot/stamina values. The selected ID is stored locally in browser storage; this is a client preference, not a cloud account or trusted progression record. Character ability data is incomplete for two profiles, and their current four action controls remain the shared prototype kit.
 
 ## Intended extraction as the project grows
