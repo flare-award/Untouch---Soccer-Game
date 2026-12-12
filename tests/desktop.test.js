@@ -32,8 +32,20 @@ test('desktop build uses relative static asset references and has a Windows icon
   const icon = await readFile(new URL('build/app.ico', root));
   assert.equal(icon.readUInt16LE(0), 0);
   assert.equal(icon.readUInt16LE(2), 1);
-  assert.equal(icon.readUInt16LE(4), 1);
-  assert.deepEqual([...icon.subarray(22, 30)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  assert.equal(icon.readUInt16LE(4), 4);
+  const sizes = [];
+  for (let index = 0; index < 4; index++) {
+    const entry = 6 + index * 16;
+    const width = icon[entry] || 256;
+    const offset = icon.readUInt32LE(entry + 12);
+    sizes.push(width);
+    assert.equal(icon.readUInt16LE(entry + 4), 1);
+    assert.equal(icon.readUInt16LE(entry + 6), 32);
+    assert.equal(icon.readUInt32LE(offset), 40);
+    assert.equal(icon.readUInt32LE(offset + 4), width);
+    assert.equal(icon.readUInt32LE(offset + 8), width * 2);
+  }
+  assert.deepEqual(sizes, [16, 32, 48, 256]);
 });
 
 test('Windows CI builds and uploads the installer and portable archive', async () => {

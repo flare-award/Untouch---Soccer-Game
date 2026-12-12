@@ -13,14 +13,24 @@ jobs:
   windows-x64:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run package:windows
+      - name: Package Windows installer and archive
+        shell: pwsh
+        run: |
+          npm run package:windows *> windows-package.log
+          $packageExit = $LASTEXITCODE
+          Get-Content windows-package.log
+          if ($packageExit -ne 0) {
+            $log = Get-Content windows-package.log -Raw
+            "### Windows packaging failure`n````text`n$log`n````" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            exit $packageExit
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: blue-lock-egoist-windows-x64
