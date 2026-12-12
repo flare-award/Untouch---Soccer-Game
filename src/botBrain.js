@@ -24,6 +24,24 @@ function entityPosition(entity) {
   return entity?.root?.position ?? entity?.position ?? entity;
 }
 
+export function chooseDefensiveChaser({ carrier, defenders }) {
+  const origin = entityPosition(carrier);
+  if (!origin || !Number.isFinite(origin.x) || !Number.isFinite(origin.z) || !Array.isArray(defenders)) return null;
+  let chaser = null;
+  let nearestDistance = Infinity;
+  for (const defender of defenders) {
+    if (!defender || defender.isKeeper || defender.isUser || defender.team === carrier.team) continue;
+    const position = entityPosition(defender);
+    if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.z)) continue;
+    const distance = Math.hypot(position.x - origin.x, position.z - origin.z);
+    if (distance < nearestDistance) {
+      chaser = defender;
+      nearestDistance = distance;
+    }
+  }
+  return chaser;
+}
+
 export function choosePassTarget({ passer, teammates, opponents, attackDirection, maxDistance = 28 }) {
   const origin = entityPosition(passer);
   if (!origin || !Number.isFinite(origin.x) || !Number.isFinite(origin.z) || !Number.isFinite(attackDirection) || attackDirection === 0) return null;

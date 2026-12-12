@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseBotAction, choosePassTarget, chooseShotTargetX, getTeamProgress } from '../src/botBrain.js';
+import { chooseBotAction, chooseDefensiveChaser, choosePassTarget, chooseShotTargetX, getTeamProgress } from '../src/botBrain.js';
 import botBalance from '../assets/data/balance/bots.json' with { type: 'json' };
 
 const [easy, normal, hard] = botBalance.difficulties;
@@ -15,6 +15,16 @@ test('difficulty changes pass and shot decisions without changing movement speed
   assert.equal(chooseBotAction({ ...caseInput, difficulty: normal }), 'pass');
   assert.equal(easy.moveSpeed, undefined);
   assert.equal(hard.moveSpeed, undefined);
+});
+
+test('defensive pressure assigns one nearest eligible outfielder to the carrier', () => {
+  const carrier = { team: 'home', position: { x: 0, z: 0 } };
+  const far = { team: 'away', number: 8, position: { x: 8, z: 0 } };
+  const near = { team: 'away', number: 9, position: { x: 2, z: 1 } };
+  const user = { team: 'away', isUser: true, position: { x: 1, z: 0 } };
+  const keeper = { team: 'away', isKeeper: true, position: { x: 0, z: 0 } };
+  assert.equal(chooseDefensiveChaser({ carrier, defenders: [far, user, keeper, near] }), near);
+  assert.equal(chooseDefensiveChaser({ carrier, defenders: [user, keeper] }), null);
 });
 
 test('pass assist prefers an open progressive teammate over the nearest marked or backward option', () => {
