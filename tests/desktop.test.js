@@ -87,6 +87,11 @@ test('in-game control hints are generated from the current remappable bindings',
   assert.doesNotMatch(html, /<kbd>W<\/kbd><kbd>A<\/kbd><kbd>S<\/kbd><kbd>D<\/kbd>|V CAMERA/);
 });
 
+test('resetting controls refreshes all HUD shortcuts to their defaults immediately', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /#reset-bindings'\)\.onclick=\(\)=>\{gameSettings\.bindings=\{\.\.\.DEFAULT_BINDINGS\};remappingAction=null;saveGameSettings\(\);renderBindings\(\);renderControlHints\(\);/);
+});
+
 test('player switching is exposed in the desktop HUD and wired to the remappable control', async () => {
   const main = await readFile(new URL('src/main.js', root), 'utf8');
   assert.match(main, /\[\['switchPlayer'\],'SWITCH'\]/);
