@@ -22,12 +22,32 @@ export const CONTROL_LABELS = Object.freeze({
   abilityR: 'Ability R', abilityT: 'Ability T', abilityF: 'Ability F', abilityG: 'Ability G',
 });
 
-const validCode = (code) => typeof code === 'string' && code.length > 0 && code.length <= 32;
+const namedKeyCodes = new Set([
+  'Space', 'Enter', 'Tab', 'Escape', 'Backspace', 'Delete', 'Insert', 'Home', 'End', 'PageUp', 'PageDown',
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight',
+  'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight', 'ContextMenu', 'CapsLock', 'NumLock', 'ScrollLock', 'Pause',
+  'PrintScreen', 'Backquote', 'Minus', 'Equal', 'BracketLeft', 'BracketRight', 'Backslash', 'Semicolon', 'Quote',
+  'Comma', 'Period', 'Slash', 'IntlBackslash', 'IntlRo', 'IntlYen', 'NumpadAdd', 'NumpadSubtract',
+  'NumpadMultiply', 'NumpadDivide', 'NumpadDecimal', 'NumpadEnter', 'NumpadEqual', 'NumpadComma',
+  'AudioVolumeMute', 'AudioVolumeDown', 'AudioVolumeUp', 'MediaTrackNext', 'MediaTrackPrevious', 'MediaStop',
+  'MediaPlayPause', 'BrowserBack', 'BrowserForward', 'BrowserRefresh', 'BrowserStop', 'BrowserSearch',
+  'BrowserFavorites', 'BrowserHome', 'Convert', 'NonConvert', 'KanaMode', 'Lang1', 'Lang2', 'Lang3', 'Lang4', 'Lang5',
+]);
+
+const validCode = (code) => typeof code === 'string' && (
+  namedKeyCodes.has(code)
+  || /^Key[A-Z]$/.test(code)
+  || /^Digit[0-9]$/.test(code)
+  || /^Numpad[0-9]$/.test(code)
+  || /^F(?:[1-9]|1[0-9]|2[0-4])$/.test(code)
+  || /^Mouse[0-4]$/.test(code)
+);
+const mouseAllowedFor = (action, code) => !code.startsWith('Mouse') || ['shoot', 'pass'].includes(action);
 
 export function assignBinding(bindings, action, code) {
   if (!Object.hasOwn(DEFAULT_BINDINGS, action)) return { ok: false, reason: 'unknown-action', bindings };
   if (!validCode(code)) return { ok: false, reason: 'invalid-code', bindings };
-  if (code.startsWith('Mouse') && !['shoot', 'pass'].includes(action)) return { ok: false, reason: 'mouse-not-allowed', bindings };
+  if (!mouseAllowedFor(action, code)) return { ok: false, reason: 'mouse-not-allowed', bindings };
   const conflict = Object.entries(bindings).find(([otherAction, otherCode]) => otherAction !== action && otherCode === code);
   if (conflict) return { ok: false, reason: 'conflict', conflictingAction: conflict[0], bindings };
   return { ok: true, bindings: { ...bindings, [action]: code } };
@@ -37,7 +57,7 @@ export function sanitizeSettings(value) {
   const source = value && typeof value === 'object' ? value : {};
   const candidate = Object.fromEntries(Object.keys(DEFAULT_BINDINGS).map((action) => [action, source.bindings?.[action] ?? DEFAULT_BINDINGS[action]]));
   const codes = Object.values(candidate);
-  const bindingsAreValid = Object.keys(DEFAULT_BINDINGS).every((action) => validCode(candidate[action])) && new Set(codes).size === codes.length;
+  const bindingsAreValid = Object.keys(DEFAULT_BINDINGS).every((action) => validCode(candidate[action]) && mouseAllowedFor(action, candidate[action])) && new Set(codes).size === codes.length;
   return {
     version: 1,
     bindings: bindingsAreValid ? candidate : { ...DEFAULT_BINDINGS },

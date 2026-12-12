@@ -23,6 +23,12 @@ test('rebind accepts a unique key and mouse buttons for ball actions', () => {
   assert.equal(shot.bindings.shoot, 'Mouse1');
 });
 
+test('rebind rejects values that are not standard keyboard or mouse event codes', () => {
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'Key_').reason, 'invalid-code');
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'shoot', 'Mouse9').reason, 'invalid-code');
+  assert.equal(assignBinding(DEFAULT_BINDINGS, 'jump', 'Mouse1').reason, 'mouse-not-allowed');
+});
+
 test('settings storage is clamped and invalid duplicate maps safely reset', () => {
   const safe = sanitizeSettings({ sensitivity: 8, fieldOfView: 22, invertY: 'false' });
   assert.equal(safe.sensitivity, 2);
@@ -30,6 +36,10 @@ test('settings storage is clamped and invalid duplicate maps safely reset', () =
   assert.equal(safe.invertY, false);
   const corrupted = sanitizeSettings({ bindings: { moveForward: 'KeyA', moveLeft: 'KeyA' } });
   assert.deepEqual(corrupted.bindings, DEFAULT_BINDINGS);
+  const invalidEventCode = sanitizeSettings({ bindings: { ...DEFAULT_BINDINGS, moveForward: 'Mouse1' } });
+  assert.deepEqual(invalidEventCode.bindings, DEFAULT_BINDINGS);
+  const unsupportedCode = sanitizeSettings({ bindings: { ...DEFAULT_BINDINGS, abilityR: 'Key_' } });
+  assert.deepEqual(unsupportedCode.bindings, DEFAULT_BINDINGS);
 });
 
 test('binding labels are readable', () => {
