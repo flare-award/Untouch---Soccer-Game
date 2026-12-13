@@ -105,9 +105,11 @@ test('player switching is exposed in the desktop HUD and wired to the remappable
   assert.match(main, /switchControlledPlayer\(\)/);
 });
 
-test('losing desktop window focus pauses play and clears held/charged input', async () => {
+test('losing window focus or hiding the app pauses play and clears held/charged input', async () => {
   const main = await readFile(new URL('src/main.js', root), 'utf8');
-  assert.match(main, /window\.addEventListener\('blur',\(\)=>\{keys\.clear\(\);cancelChargedActions\(\);showMatchTable\(false\);if\(!state\.paused&&!state\.finished\)setOverlay\(true,'PAUSED','WINDOW LOST FOCUS · MATCH PAUSED'\);\}\)/);
+  assert.match(main, /function handleFocusLoss\(\)\{keys\.clear\(\);cancelChargedActions\(\);showMatchTable\(false\);if\(!state\.paused&&!state\.finished\)setOverlay\(true,'PAUSED','WINDOW LOST FOCUS · MATCH PAUSED'\);\}/);
+  assert.match(main, /window\.addEventListener\('blur',handleFocusLoss\)/);
+  assert.match(main, /document\.addEventListener\('visibilitychange',\(\)=>\{if\(document\.hidden\)handleFocusLoss\(\);\}\)/);
 });
 
 test('Escape respects the remapped pause control during play and still backs out of menus', async () => {
