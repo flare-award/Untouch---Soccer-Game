@@ -161,8 +161,40 @@
         "defense": 50,
         "jump": 75
       },
-      "abilities": [],
-      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 15,
+          "durationSeconds": 4.5,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 8,
+          "durationSeconds": 1.5,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 13,
+          "durationSeconds": 7,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 12,
+          "durationSeconds": 4,
+          "status": "original tuned prototype kit"
+        }
+      ],
       "icon": null,
       "model": "procedural-humanoid",
       "unlock": {
@@ -196,8 +228,40 @@
         "defense": 61,
         "jump": 67
       },
-      "abilities": [],
-      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 12,
+          "durationSeconds": 7,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 11,
+          "durationSeconds": 1.1,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 10,
+          "durationSeconds": 10,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 12,
+          "durationSeconds": 5,
+          "status": "original tuned prototype kit"
+        }
+      ],
       "icon": null,
       "model": "procedural-humanoid",
       "unlock": {
@@ -231,8 +295,40 @@
         "defense": 89,
         "jump": 82
       },
-      "abilities": [],
-      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 16,
+          "durationSeconds": 5,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 10,
+          "durationSeconds": 0.9,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 12,
+          "durationSeconds": 6.5,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 9,
+          "durationSeconds": 6,
+          "status": "original tuned prototype kit"
+        }
+      ],
       "icon": null,
       "model": "procedural-humanoid",
       "unlock": {

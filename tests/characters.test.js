@@ -21,7 +21,11 @@ test('career roster includes three starter profiles and unlocks original archety
   const unlockable = catalog.characters.filter((entry) => entry.unlock.type === 'career-level');
   assert.equal(starters.length, 3);
   assert.deepEqual(unlockable.map((entry) => entry.unlock.level), [2, 3, 4]);
-  assert.ok(unlockable.every((entry) => entry.model === 'procedural-humanoid' && entry.abilities.length === 0 && entry.abilityDataStatus));
+  assert.ok(unlockable.every((entry) => entry.model === 'procedural-humanoid' && entry.abilities.length === 4));
+  for (const entry of unlockable) {
+    assert.deepEqual(entry.abilities.map((ability) => ability.key), ['R', 'T', 'F', 'G']);
+    assert.ok(entry.abilities.every((ability) => ability.cooldownSeconds > 0 && ability.durationSeconds > 0));
+  }
 });
 
 test('starter profiles have distinct specialties rather than one universal best', () => {

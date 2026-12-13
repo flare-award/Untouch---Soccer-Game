@@ -7,7 +7,7 @@ import characterCatalog from '../assets/data/characters.json';
 import botBalance from '../assets/data/balance/bots.json';
 import { chooseBotAction, chooseDefensiveChaser, choosePassTarget, chooseShotTargetX, getTeamProgress, shouldBotTackle } from './botBrain.js';
 import { nextControlledPlayer } from './teamControl.js';
-import { getUnlockedCharacters } from './characterProgression.js';
+import { getCharacterAbilityTuning, getUnlockedCharacters } from './characterProgression.js';
 import { transferPossession } from './possession.js';
 import { aggregateTeamStats } from './matchStats.js';
 import { assignBinding, CONTROL_LABELS, DEFAULT_BINDINGS, DEFAULT_SETTINGS, formatBinding, sanitizeSettings } from './settings.js';
@@ -227,7 +227,7 @@ function shoot(power,pass=false){if(ball.owner!==player){if(ball.position.distan
   ball.velocity.copy(aim.multiplyScalar(strength)).add(player.velocity.clone().multiplyScalar(.25));ball.spin=pass?0:THREE.MathUtils.clamp(sideCurve,-1,1)*(3+power*6);ball.lastTouch=player;
   player.kickTimer=.35;state.touches++;player.matchStats.touches++;if(pass)player.matchStats.passes++;else{state.matchStats.shots++;player.matchStats.shots++;}state.curveInput=0;player.effects.curve=0;toast(pass?'PASS RELEASED':power>.72?'POWER SHOT':'STRIKE');}
 function activateAbility(key){if(player.cooldowns[key]>0)return;
-  const config={R:{cooldown:14,duration:5,label:'FIELD VISION'},T:{cooldown:9,duration:1.1,label:'BURST STEP'},F:{cooldown:11,duration:8,label:'CURVE DRIVE'},G:{cooldown:12,duration:4,label:'FIRST TOUCH'}}[key];
+  const baseConfig={R:{cooldown:14,duration:5,label:'FIELD VISION'},T:{cooldown:9,duration:1.1,label:'BURST STEP'},F:{cooldown:11,duration:8,label:'CURVE DRIVE'},G:{cooldown:12,duration:4,label:'FIRST TOUCH'}}[key];if(!baseConfig)return;const tuning=getCharacterAbilityTuning(player.characterId,key,characterCatalogEntries);const config={...baseConfig,cooldown:tuning.cooldownSeconds??baseConfig.cooldown,duration:tuning.durationSeconds??baseConfig.duration};
   if(key==='R'){player.effects.vision=config.duration;player.cooldowns[key]=config.cooldown;toast('FIELD VISION · PLAY REVEALED');}
   if(key==='T'){if(player.stamina<16){toast('NOT ENOUGH STAMINA');return;}player.stamina-=16;player.effects.burst=config.duration;player.cooldowns[key]=config.cooldown;const d=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));player.velocity.addScaledVector(d,10);toast('BURST STEP');}
   if(key==='F'){player.effects.curve=config.duration;player.cooldowns[key]=config.cooldown;state.curveInput=0;toast('CURVE DRIVE · NEXT SHOT BENDS');}
