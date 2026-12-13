@@ -51,6 +51,14 @@ test('reduced motion is a persistent opt-in boolean and defaults off', () => {
   assert.equal(sanitizeSettings({ reducedMotion: 'true' }).reducedMotion, false);
 });
 
+test('match duration accepts only supported session lengths and defaults to six minutes', () => {
+  assert.equal(sanitizeSettings(null).matchDurationMinutes, 6);
+  assert.equal(sanitizeSettings({ matchDurationMinutes: 3 }).matchDurationMinutes, 3);
+  assert.equal(sanitizeSettings({ matchDurationMinutes: 10 }).matchDurationMinutes, 10);
+  assert.equal(sanitizeSettings({ matchDurationMinutes: 4 }).matchDurationMinutes, 6);
+  assert.equal(sanitizeSettings({ matchDurationMinutes: '3' }).matchDurationMinutes, 6);
+});
+
 test('binding labels are readable', () => {
   assert.equal(formatBinding('KeyW'), 'W');
   assert.equal(formatBinding('Mouse0'), 'LMB');

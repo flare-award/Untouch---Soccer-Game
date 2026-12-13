@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   sensitivity: 1,
   invertY: false,
   reducedMotion: false,
+  matchDurationMinutes: 6,
   fieldOfView: 62,
 });
 
@@ -67,6 +68,7 @@ export function sanitizeSettings(value) {
     sensitivity: Number.isFinite(source.sensitivity) ? Math.min(2, Math.max(0.4, source.sensitivity)) : DEFAULT_SETTINGS.sensitivity,
     invertY: source.invertY === true,
     reducedMotion: source.reducedMotion === true,
+    matchDurationMinutes: [3, 6, 10].includes(source.matchDurationMinutes) ? source.matchDurationMinutes : DEFAULT_SETTINGS.matchDurationMinutes,
     fieldOfView: Number.isFinite(source.fieldOfView) ? Math.round(Math.min(90, Math.max(55, source.fieldOfView))) : DEFAULT_SETTINGS.fieldOfView,
   };
 }

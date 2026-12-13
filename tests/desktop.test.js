@@ -244,3 +244,17 @@ test('reduced motion is available in settings and skips goal replay presentation
   assert.match(main, /if\(gameSettings\.reducedMotion\)\{state\.phase='celebration';state\.phaseTimer=0;finishGoalSequence\(\)/);
   assert.match(main, /gameSettings\.reducedMotion&&\(state\.phase==='celebration'\|\|state\.phase==='replay'\)/);
 });
+
+test('match length setting configures the next match without changing the six-minute default', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const settings = await readFile(new URL('src/settings.js', root), 'utf8');
+  assert.match(html, /id="match-duration-setting"/);
+  assert.match(html, /value="3"/);
+  assert.match(html, /value="6"/);
+  assert.match(html, /value="10"/);
+  assert.match(main, /configuredMatchDurationSeconds=\(\)=>gameSettings\.matchDurationMinutes\*60/);
+  assert.match(main, /state\.time=configuredMatchDurationSeconds\(\)/);
+  assert.match(main, /match-duration-setting'\)\.addEventListener\('change'/);
+  assert.match(settings, /matchDurationMinutes: 6/);
+});
