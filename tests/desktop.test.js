@@ -101,6 +101,19 @@ test('match flow provides a countdown HUD for throw-ins, corners, and goal kicks
   for (const type of ['throw-in', 'corner', 'goal-kick']) assert.ok(rules.includes(type));
 });
 
+
+test('desktop supports standard gamepad polling and shows connection status', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const gamepad = await readFile(new URL('src/gamepad.js', root), 'utf8');
+  assert.match(html, /id=\"gamepad-status\"/);
+  assert.match(main, /navigator\.getGamepads/);
+  assert.match(main, /updateGamepad\(dt\)/);
+  assert.match(main, /state\.gamepadMove\.x/);
+  assert.match(gamepad, /GAMEPAD_DEADZONE = 0\.18/);
+  assert.match(gamepad, /abilityR: 12/);
+});
+
 test('Windows CI builds and uploads the installer and portable archive', async () => {
   const workflow = await readFile(new URL('.github/workflows/windows-desktop.yml', root), 'utf8');
   assert.match(workflow, /runs-on: windows-latest/);
