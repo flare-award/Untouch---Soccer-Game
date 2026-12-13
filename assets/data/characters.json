@@ -168,7 +168,8 @@
           "name": "Field Vision",
           "cooldownSeconds": 15,
           "durationSeconds": 4.5,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 0.92
         },
         {
           "key": "T",
@@ -176,7 +177,8 @@
           "name": "Burst Step",
           "cooldownSeconds": 8,
           "durationSeconds": 1.5,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.2
         },
         {
           "key": "F",
@@ -184,7 +186,8 @@
           "name": "Curve Drive",
           "cooldownSeconds": 13,
           "durationSeconds": 7,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.05
         },
         {
           "key": "G",
@@ -192,7 +195,8 @@
           "name": "First Touch",
           "cooldownSeconds": 12,
           "durationSeconds": 4,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 0.95
         }
       ],
       "icon": null,
@@ -235,7 +239,8 @@
           "name": "Field Vision",
           "cooldownSeconds": 12,
           "durationSeconds": 7,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.15
         },
         {
           "key": "T",
@@ -243,7 +248,8 @@
           "name": "Burst Step",
           "cooldownSeconds": 11,
           "durationSeconds": 1.1,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 0.92
         },
         {
           "key": "F",
@@ -251,7 +257,8 @@
           "name": "Curve Drive",
           "cooldownSeconds": 10,
           "durationSeconds": 10,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.12
         },
         {
           "key": "G",
@@ -259,7 +266,8 @@
           "name": "First Touch",
           "cooldownSeconds": 12,
           "durationSeconds": 5,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.18
         }
       ],
       "icon": null,
@@ -302,7 +310,8 @@
           "name": "Field Vision",
           "cooldownSeconds": 16,
           "durationSeconds": 5,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.0
         },
         {
           "key": "T",
@@ -310,7 +319,8 @@
           "name": "Burst Step",
           "cooldownSeconds": 10,
           "durationSeconds": 0.9,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 0.88
         },
         {
           "key": "F",
@@ -318,7 +328,8 @@
           "name": "Curve Drive",
           "cooldownSeconds": 12,
           "durationSeconds": 6.5,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 0.9
         },
         {
           "key": "G",
@@ -326,7 +337,8 @@
           "name": "First Touch",
           "cooldownSeconds": 9,
           "durationSeconds": 6,
-          "status": "original tuned prototype kit"
+          "status": "original tuned prototype kit",
+          "strengthMultiplier": 1.22
         }
       ],
       "icon": null,

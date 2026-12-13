@@ -48,11 +48,19 @@ test('desktop build uses relative static asset references and has a Windows icon
   assert.deepEqual(sizes, [16, 32, 48, 256]);
 });
 
-test('unlocked player kits alter ability cooldowns and active durations', async () => {
+test('unlocked player kits alter ability cooldowns, active durations, and in-match effects', async () => {
   const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const html = await readFile(new URL('index.html', root), 'utf8');
   assert.match(main, /getCharacterAbilityTuning\(player\.characterId,key,characterCatalogEntries\)/);
   assert.match(main, /cooldown:tuning\.cooldownSeconds\?\?baseConfig\.cooldown/);
   assert.match(main, /duration:tuning\.durationSeconds\?\?baseConfig\.duration/);
+  assert.match(main, /strength:tuning\.strengthMultiplier\?\?1/);
+  assert.match(main, /10\*config\.strength/);
+  assert.match(main, /3\+power\*6\)\*player\.effectStrength\.curve/);
+  assert.match(main, /0\.45\*p\.effectStrength\.control/);
+  assert.match(main, /0\.35\*p\.effectStrength\.vision/);
+  assert.match(main, /character-kit/);
+  assert.ok(html.includes('id="character-options"'));
 });
 
 test('desktop boots to a career hub with explicit match, training, roster, and settings entry points', async () => {

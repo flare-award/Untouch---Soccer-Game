@@ -38,3 +38,11 @@ test('starter profiles have distinct specialties rather than one universal best'
   assert.ok(kunigami.stats.speed < bachira.stats.speed);
   assert.ok(kunigami.abilities.length === 0 && kunigami.abilityDataStatus);
 });
+
+test('career unlock ability kits have bounded, deliberately different effect strengths', () => {
+  const kits = catalog.characters.filter((entry) => entry.unlock.type === 'career-level');
+  for (const entry of kits) {
+    assert.ok(entry.abilities.every((ability) => ability.strengthMultiplier >= 0.5 && ability.strengthMultiplier <= 1.5));
+  }
+  assert.equal(new Set(kits.map((entry) => entry.abilities.map((ability) => ability.strengthMultiplier).join(','))).size, kits.length);
+});

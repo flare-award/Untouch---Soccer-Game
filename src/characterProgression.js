@@ -21,5 +21,6 @@ export function getCharacterAbilityTuning(characterId, abilityKey, characters) {
   return {
     cooldownSeconds: Number.isFinite(ability?.cooldownSeconds) && ability.cooldownSeconds > 0 ? ability.cooldownSeconds : null,
     durationSeconds: Number.isFinite(ability?.durationSeconds) && ability.durationSeconds > 0 ? ability.durationSeconds : null,
+    strengthMultiplier: Number.isFinite(ability?.strengthMultiplier) && ability.strengthMultiplier >= 0.5 && ability.strengthMultiplier <= 1.5 ? ability.strengthMultiplier : null,
   };
 }
