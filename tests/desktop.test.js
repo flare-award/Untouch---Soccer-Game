@@ -88,6 +88,19 @@ test('main menu exposes validated career backup export and import', async () => 
   assert.match(backup, /CAREER_BACKUP_VERSION = 1/);
 });
 
+
+test('match flow provides a countdown HUD for throw-ins, corners, and goal kicks', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const rules = await readFile(new URL('src/setPieces.js', root), 'utf8');
+  for (const id of ['setpiece-banner', 'setpiece-title', 'setpiece-countdown']) assert.match(html, new RegExp(`id=\"${id}\"`));
+  assert.match(main, /getBoundaryRestart\(\{x:ball\.position\.x/);
+  assert.match(main, /state\.phase='setPiece'/);
+  assert.match(main, /state\.phase==='setPiece'/);
+  assert.match(main, /ball\.lastTouch=nearest/);
+  for (const type of ['throw-in', 'corner', 'goal-kick']) assert.ok(rules.includes(type));
+});
+
 test('Windows CI builds and uploads the installer and portable archive', async () => {
   const workflow = await readFile(new URL('.github/workflows/windows-desktop.yml', root), 'utf8');
   assert.match(workflow, /runs-on: windows-latest/);

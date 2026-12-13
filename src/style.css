@@ -9,3 +9,4 @@
 
 .character-kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:11px}.character-kit>span{min-width:0;padding:7px;background:rgba(89,229,221,.055);border:1px solid rgba(89,229,221,.12)}.character-kit b,.character-kit small{display:block}.character-kit b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eaf7f6;font:700 8px "Barlow Condensed",sans-serif;letter-spacing:.06em}.character-kit small{margin-top:4px;color:#95a9ac;font-size:6px;letter-spacing:.05em}@media(max-width:680px){.character-kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .career-backup-actions{margin-top:2px}.career-backup-status{margin:2px 0 0;color:#839398;text-align:center;font-size:7px;line-height:1.5;letter-spacing:.04em}.career-backup-status.error{color:#ff9298}
+.restart-banner>strong{display:block;margin-top:13px;color:#f1fbfa;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.12em}
