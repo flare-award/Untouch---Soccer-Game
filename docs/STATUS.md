@@ -4,7 +4,7 @@
 
 - Desktop career hub shown at launch with explicit 3v3 match and free-training entry points, current career rank/XP, roster access and settings access; match simulation waits until the player chooses a mode.
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
-- Free training now includes an optional ten-shot target challenge. Goals count only when the player's challenge shot reaches the target goal frame; saved shots, misses, possession recoveries, and expired attempts resolve as misses. A sanitized personal-best score persists locally; training and challenge attempts never grant career XP.
+- Free training now includes optional ten-attempt shooting and passing challenges. Shooting succeeds when the user's shot reaches the target goal frame; passing succeeds when the user's pass is received by a teammate. Saved/blocked shots, unsuccessful passes, possession recoveries, resets, and expired attempts resolve as misses. Each challenge has its own sanitized personal-best score persisted locally, and either can be restarted; training and challenge attempts never grant career XP.
 - Windows desktop application shell using Electron with isolated/sandboxed renderer, a single-instance guard, local/offline game assets, and a 64-bit NSIS/portable package configuration.
 - Single-player 3v3 practice match with support positioning, nearest-player ball chase, defensive pressure, forward support reads, and AI carry/pass/shoot decisions.
 - Ball possession/loose-ball movement, charged shot with power ceiling and curve spin, pass, quick dribble, jump, dash, slide tackle with a 1.15-second recovery window that cannot strip possession from a teammate, pop-up, stamina drain/recovery, and four distinct ability effects.
@@ -30,7 +30,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 96 deterministic tests pass (match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, career backup validation/round trips, sideline and goal-line restart rules, roster, standard gamepad input/dead zones, ten-shot training challenge scoring and best-score validation, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration).
+- `npm test` — 97 deterministic tests pass, including ten-attempt shooting and passing challenge resolution and best-score validation, alongside match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, career backup validation/round trips, sideline and goal-line restart rules, roster, standard gamepad input/dead zones, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration.
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48993973927` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.

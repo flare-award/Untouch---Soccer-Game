@@ -219,18 +219,20 @@ test('the game has no touch-control or phone-install interface', async () => {
   assert.doesNotMatch(css, /pointer:coarse|touch-stick|touch-actions/);
 });
 
-test('free training offers a ten-shot challenge with a locally saved personal best', async () => {
+test('free training offers ten-attempt shooting and passing challenges with separate local bests', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
   const challenge = await readFile(new URL('src/trainingChallenge.js', root), 'utf8');
   assert.match(html, /id="training-challenge-toggle"/);
+  assert.match(html, /id="passing-challenge-toggle"/);
   assert.match(html, /id="training-challenge-hud"/);
   assert.match(main, /startShootingChallenge\(\)/);
-  assert.match(main, /trainingChallengeBestKey='blue-lock\.training-challenge-best\.v1'/);
-  assert.match(main, /settleTrainingChallengeShot\(ball\.lastTouch===player/);
-  assert.match(main, /sample\.dpadJustPressed\.has\('dpadDown'\)&&state\.training\)startShootingChallenge\(\)/);
-  assert.match(main, /challenge\.goals/);
-  assert.match(challenge, /TRAINING_CHALLENGE_SHOT_LIMIT = 10/);
+  assert.match(main, /startPassingChallenge\(\)/);
+  assert.match(main, /blue-lock\.\$\{type\}-challenge-best\.v1/);
+  assert.match(main, /settleTrainingChallengeAttempt\(state\.trainingChallenge\.type==='shooting'&&ball\.lastTouch===player/);
+  assert.match(main, /startChallenge\(state\.trainingChallenge\.active&&state\.trainingChallenge\.type==='shooting'\?'passing':'shooting'\)/);
+  assert.match(challenge, /TRAINING_CHALLENGE_LIMIT = 10/);
+  assert.match(challenge, /isTrainingPassComplete/);
 });
 
 test('reduced motion is available in settings and skips goal replay presentation', async () => {
