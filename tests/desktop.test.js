@@ -62,6 +62,15 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.doesNotMatch(workflow, /--prerelease/);
 });
 
+test('career roster displays locked profiles and refreshes unlocks after earning a level', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(html, /id="character-intro"/);
+  assert.match(main, /characterCatalogEntries\.map\(entry=>\{const unlocked=availableCharacters\.some/);
+  assert.match(main, /UNLOCK AT LEVEL \$\{requiredLevel\}/);
+  assert.match(main, /availableCharacters=getUnlockedCharacters\(characterCatalogEntries,getCareerProgress\(career\)\.level\)/);
+});
+
 test('full-time results grant persistent career XP and display local rank progress', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');

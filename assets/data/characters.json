@@ -13,17 +13,57 @@
       "role": "Forward",
       "rarity": "Common",
       "description": "A perceptive forward built for quick reads and decisive movement.",
-      "appearance": { "jersey": "#147d83", "hair": "#28384f" },
-      "stats": { "speed": 72, "acceleration": 76, "stamina": 78, "shooting": 74, "passing": 73, "dribbling": 70, "ballControl": 74, "defense": 58, "jump": 68 },
+      "appearance": {
+        "jersey": "#147d83",
+        "hair": "#28384f"
+      },
+      "stats": {
+        "speed": 72,
+        "acceleration": 76,
+        "stamina": 78,
+        "shooting": 74,
+        "passing": 73,
+        "dribbling": 70,
+        "ballControl": 74,
+        "defense": 58,
+        "jump": 68
+      },
       "abilities": [
-        { "key": "R", "id": "field-vision", "name": "Field Vision", "cooldownSeconds": 14, "status": "prototype" },
-        { "key": "T", "id": "burst-step", "name": "Burst Step", "cooldownSeconds": 9, "status": "original gameplay abstraction" },
-        { "key": "F", "id": "curve-drive", "name": "Curve Drive", "cooldownSeconds": 11, "status": "original gameplay abstraction" },
-        { "key": "G", "id": "first-touch", "name": "First Touch", "cooldownSeconds": 12, "status": "prototype" }
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 14,
+          "status": "prototype"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 9,
+          "status": "original gameplay abstraction"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 11,
+          "status": "original gameplay abstraction"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 12,
+          "status": "prototype"
+        }
       ],
       "icon": null,
       "model": "procedural-humanoid",
-      "unlock": { "type": "starter", "available": true }
+      "unlock": {
+        "type": "starter",
+        "available": true
+      }
     },
     {
       "id": "bachira-first-selection",
@@ -36,13 +76,29 @@
       "role": "Dribbler",
       "rarity": "Common",
       "description": "A creative ball-carrier with a focus on agile changes of direction.",
-      "appearance": { "jersey": "#237f70", "hair": "#c59a39" },
-      "stats": { "speed": 78, "acceleration": 82, "stamina": 73, "shooting": 68, "passing": 74, "dribbling": 86, "ballControl": 82, "defense": 54, "jump": 72 },
+      "appearance": {
+        "jersey": "#237f70",
+        "hair": "#c59a39"
+      },
+      "stats": {
+        "speed": 78,
+        "acceleration": 82,
+        "stamina": 73,
+        "shooting": 68,
+        "passing": 74,
+        "dribbling": 86,
+        "ballControl": 82,
+        "defense": 54,
+        "jump": 72
+      },
       "abilities": [],
       "abilityDataStatus": "Not yet designed; no unsupported canon details asserted.",
       "icon": null,
       "model": "procedural-humanoid",
-      "unlock": { "type": "starter", "available": true }
+      "unlock": {
+        "type": "starter",
+        "available": true
+      }
     },
     {
       "id": "kunigami-first-selection",
@@ -55,13 +111,134 @@
       "role": "Power Forward",
       "rarity": "Common",
       "description": "A direct attacker prototype trading agility for powerful finishing.",
-      "appearance": { "jersey": "#38716f", "hair": "#9a573c" },
-      "stats": { "speed": 69, "acceleration": 67, "stamina": 82, "shooting": 86, "passing": 62, "dribbling": 65, "ballControl": 70, "defense": 67, "jump": 80 },
+      "appearance": {
+        "jersey": "#38716f",
+        "hair": "#9a573c"
+      },
+      "stats": {
+        "speed": 69,
+        "acceleration": 67,
+        "stamina": 82,
+        "shooting": 86,
+        "passing": 62,
+        "dribbling": 65,
+        "ballControl": 70,
+        "defense": 67,
+        "jump": 80
+      },
       "abilities": [],
       "abilityDataStatus": "Not yet designed; no unsupported canon details asserted.",
       "icon": null,
       "model": "procedural-humanoid",
-      "unlock": { "type": "starter", "available": true }
+      "unlock": {
+        "type": "starter",
+        "available": true
+      }
+    },
+    {
+      "id": "kaito-arashi-breakaway",
+      "characterId": "kaito-arashi",
+      "name": "Kaito Arashi",
+      "version": "Breakaway",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 78,
+      "role": "Runner",
+      "rarity": "Unlockable",
+      "description": "An original speed-focused profile built to attack space behind the defense.",
+      "appearance": {
+        "jersey": "#276d91",
+        "hair": "#263e57"
+      },
+      "stats": {
+        "speed": 88,
+        "acceleration": 90,
+        "stamina": 75,
+        "shooting": 70,
+        "passing": 65,
+        "dribbling": 82,
+        "ballControl": 80,
+        "defense": 50,
+        "jump": 75
+      },
+      "abilities": [],
+      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 2
+      }
+    },
+    {
+      "id": "sora-hayate-playmaker",
+      "characterId": "sora-hayate",
+      "name": "Sora Hayate",
+      "version": "Playmaker",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 78,
+      "role": "Playmaker",
+      "rarity": "Unlockable",
+      "description": "An original creator profile tuned for passing and first-touch control.",
+      "appearance": {
+        "jersey": "#785b9d",
+        "hair": "#d1aa51"
+      },
+      "stats": {
+        "speed": 72,
+        "acceleration": 76,
+        "stamina": 78,
+        "shooting": 70,
+        "passing": 88,
+        "dribbling": 78,
+        "ballControl": 86,
+        "defense": 61,
+        "jump": 67
+      },
+      "abilities": [],
+      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 3
+      }
+    },
+    {
+      "id": "riku-tendo-anchor",
+      "characterId": "riku-tendo",
+      "name": "Riku Tendo",
+      "version": "Anchor",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 77,
+      "role": "Defender",
+      "rarity": "Unlockable",
+      "description": "An original defensive profile built to challenge attackers and win second balls.",
+      "appearance": {
+        "jersey": "#697c49",
+        "hair": "#43362d"
+      },
+      "stats": {
+        "speed": 70,
+        "acceleration": 69,
+        "stamina": 84,
+        "shooting": 63,
+        "passing": 70,
+        "dribbling": 63,
+        "ballControl": 72,
+        "defense": 89,
+        "jump": 82
+      },
+      "abilities": [],
+      "abilityDataStatus": "Uses the shared prototype ability set; unique abilities are not authored.",
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 4
+      }
     }
   ]
 }

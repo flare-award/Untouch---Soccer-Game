@@ -16,6 +16,14 @@ test('starter character versions have unique IDs and bounded stat profiles', () 
   }
 });
 
+test('career roster includes three starter profiles and unlocks original archetypes across early levels', () => {
+  const starters = catalog.characters.filter((entry) => entry.unlock.type === 'starter' && entry.unlock.available);
+  const unlockable = catalog.characters.filter((entry) => entry.unlock.type === 'career-level');
+  assert.equal(starters.length, 3);
+  assert.deepEqual(unlockable.map((entry) => entry.unlock.level), [2, 3, 4]);
+  assert.ok(unlockable.every((entry) => entry.model === 'procedural-humanoid' && entry.abilities.length === 0 && entry.abilityDataStatus));
+});
+
 test('starter profiles have distinct specialties rather than one universal best', () => {
   const isagi = catalog.characters.find((entry) => entry.characterId === 'yoichi-isagi');
   const bachira = catalog.characters.find((entry) => entry.characterId === 'meguru-bachira');
