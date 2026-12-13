@@ -560,6 +560,148 @@
         "type": "career-level",
         "level": 7
       }
+    },
+    {
+      "id": "daichi-moriyama-stopper",
+      "characterId": "daichi-moriyama",
+      "name": "Daichi Moriyama",
+      "version": "Last Line",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 84,
+      "role": "Stopper",
+      "rarity": "Unlockable",
+      "description": "An original back-line anchor built to contest aerial balls, recover possession, and reset play under pressure.",
+      "appearance": {
+        "jersey": "#47715f",
+        "hair": "#312f36"
+      },
+      "stats": {
+        "speed": 67,
+        "acceleration": 65,
+        "stamina": 91,
+        "shooting": 58,
+        "passing": 74,
+        "dribbling": 61,
+        "ballControl": 76,
+        "defense": 93,
+        "jump": 90
+      },
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 13,
+          "durationSeconds": 6.5,
+          "strengthMultiplier": 1.12,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 13,
+          "durationSeconds": 0.8,
+          "strengthMultiplier": 0.82,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 14,
+          "durationSeconds": 5,
+          "strengthMultiplier": 0.78,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 8,
+          "durationSeconds": 7.5,
+          "strengthMultiplier": 1.35,
+          "status": "original tuned prototype kit"
+        }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 8
+      }
+    },
+    {
+      "id": "renji-kurosawa-wing-creator",
+      "characterId": "renji-kurosawa",
+      "name": "Renji Kurosawa",
+      "version": "Cut Inside",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 85,
+      "role": "Wing Creator",
+      "rarity": "Unlockable",
+      "description": "An original wide attacker who combines quick acceleration, close control, and incisive final-third passing.",
+      "appearance": {
+        "jersey": "#a45a36",
+        "hair": "#272f50"
+      },
+      "stats": {
+        "speed": 88,
+        "acceleration": 91,
+        "stamina": 79,
+        "shooting": 78,
+        "passing": 87,
+        "dribbling": 91,
+        "ballControl": 89,
+        "defense": 48,
+        "jump": 66
+      },
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 10,
+          "durationSeconds": 7.5,
+          "strengthMultiplier": 1.28,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 8,
+          "durationSeconds": 1.5,
+          "strengthMultiplier": 1.18,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 11,
+          "durationSeconds": 8,
+          "strengthMultiplier": 1.2,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 10,
+          "durationSeconds": 5.5,
+          "strengthMultiplier": 1.24,
+          "status": "original tuned prototype kit"
+        }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 9
+      }
     }
   ]
 }

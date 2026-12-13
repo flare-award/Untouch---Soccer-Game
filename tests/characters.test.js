@@ -21,7 +21,7 @@ test('career roster includes three starter profiles and unlocks original archety
   const starters = catalog.characters.filter((entry) => entry.unlock.type === 'starter' && entry.unlock.available);
   const unlockable = catalog.characters.filter((entry) => entry.unlock.type === 'career-level');
   assert.equal(starters.length, 3);
-  assert.deepEqual(unlockable.map((entry) => entry.unlock.level), [2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(unlockable.map((entry) => entry.unlock.level), [2, 3, 4, 5, 6, 7, 8, 9]);
   assert.ok(unlockable.every((entry) => entry.model === 'procedural-humanoid' && entry.abilities.length === 4));
   for (const entry of unlockable) {
     assert.deepEqual(entry.abilities.map((ability) => ability.key), ['R', 'T', 'F', 'G']);
@@ -61,6 +61,23 @@ test('late-career original profiles add distinct finisher, runner, and two-way r
   assert.ok(midfielder.stats.stamina >= 90 && midfielder.stats.defense >= 85 && midfielder.stats.passing >= 80);
   assert.equal(new Set([finisher.characterId, runner.characterId, midfielder.characterId]).size, 3);
   for (const profile of [finisher, runner, midfielder]) {
+    assert.ok(!getUnlockedCharacters(catalog.characters, profile.unlock.level - 1).some((entry) => entry.id === profile.id));
+    assert.ok(getUnlockedCharacters(catalog.characters, profile.unlock.level).some((entry) => entry.id === profile.id));
+  }
+});
+
+test('levels eight and nine unlock original stopper and wing creator specialisms', () => {
+  const byId = Object.fromEntries(catalog.characters.map((entry) => [entry.id, entry]));
+  const stopper = byId['daichi-moriyama-stopper'];
+  const creator = byId['renji-kurosawa-wing-creator'];
+  assert.equal(stopper.unlock.level, 8);
+  assert.equal(creator.unlock.level, 9);
+  assert.ok(stopper.stats.defense >= 90 && stopper.stats.jump >= 85 && stopper.stats.stamina >= 90);
+  assert.ok(creator.stats.dribbling >= 90 && creator.stats.passing >= 85 && creator.stats.acceleration >= 90);
+  assert.notEqual(stopper.role, creator.role);
+  for (const profile of [stopper, creator]) {
+    assert.equal(profile.abilities.length, 4);
+    assert.ok(profile.abilities.every((ability) => ability.strengthMultiplier >= 0.5 && ability.strengthMultiplier <= 1.5));
     assert.ok(!getUnlockedCharacters(catalog.characters, profile.unlock.level - 1).some((entry) => entry.id === profile.id));
     assert.ok(getUnlockedCharacters(catalog.characters, profile.unlock.level).some((entry) => entry.id === profile.id));
   }
