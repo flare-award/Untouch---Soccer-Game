@@ -67,7 +67,7 @@ test('desktop boots to a career hub with explicit match, training, roster, and s
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
   for (const id of ['main-menu', 'main-start', 'main-training', 'main-roster', 'main-settings', 'main-career-rank']) assert.match(html, new RegExp(`id="${id}"`));
-  assert.match(main, /training:false,paused:true,finished:false/);
+  assert.match(main, /training:false,trainingChallenge:createTrainingChallenge\(\),paused:true,finished:false/);
   assert.ok(main.includes("$('#main-start').onclick=()=>{$('#main-menu').classList.add('hidden')"));
   assert.ok(main.includes("$('#main-roster').onclick=()=>openCharacterPicker(true)"));
   assert.ok(main.includes("$('#main-settings').onclick=()=>openSettings(true)"));
@@ -217,4 +217,18 @@ test('the game has no touch-control or phone-install interface', async () => {
   assert.doesNotMatch(html, /touch-controls|touch-stick|install-button|rel="manifest"/);
   assert.doesNotMatch(main, /pointer: coarse|touchStick|beforeinstallprompt|serviceWorker/);
   assert.doesNotMatch(css, /pointer:coarse|touch-stick|touch-actions/);
+});
+
+test('free training offers a ten-shot challenge with a locally saved personal best', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const challenge = await readFile(new URL('src/trainingChallenge.js', root), 'utf8');
+  assert.match(html, /id="training-challenge-toggle"/);
+  assert.match(html, /id="training-challenge-hud"/);
+  assert.match(main, /startShootingChallenge\(\)/);
+  assert.match(main, /trainingChallengeBestKey='blue-lock\.training-challenge-best\.v1'/);
+  assert.match(main, /settleTrainingChallengeShot\(ball\.lastTouch===player/);
+  assert.match(main, /sample\.dpadJustPressed\.has\('dpadDown'\)&&state\.training\)startShootingChallenge\(\)/);
+  assert.match(main, /challenge\.goals/);
+  assert.match(challenge, /TRAINING_CHALLENGE_SHOT_LIMIT = 10/);
 });
