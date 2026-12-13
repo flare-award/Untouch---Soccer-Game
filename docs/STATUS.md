@@ -19,12 +19,12 @@
 - Pause/restart, minimap, ability cooldown HUD, and a live TAB roster/stat board for the three outfielders and each keeper (goals, shots, passes, touches, tackles, saves; ping is correctly marked not applicable for local play).
 - Pause-menu settings for validated/remappable keyboard and shoot/pass mouse bindings (including player switching), reset-to-default controls with immediate HUD hint refresh, mouse sensitivity, vertical inversion, and live camera FOV; mapped gameplay keys suppress browser defaults, and values are stored locally. Imported and persisted key maps reject unknown keyboard codes, invalid mouse buttons, mouse bindings on unsupported actions, and Escape on non-pause actions. During a match, Escape now follows the configured pause binding while still closing or backing out of menus. In-match keyboard/mouse hints now reflect the active bindings immediately after remapping. Losing desktop-window focus or hiding the app automatically pauses active play, clears held keys and cancels charged shots/passes to prevent stale input or unattended play when returning to the match.
 - Three selectable data-driven starter versions with local selection persistence, distinct procedural palette, visible nine-stat cards, and stat-driven movement/acceleration/stamina/shooting/passing/dribbling/control/slide/jump balance.
-- Local career record persisted on the Windows user profile: completed-match W/D/L and goals-for/against totals appear on full-time results; training sessions are excluded. The save schema is sanitized and deterministic tests cover wins, draws, losses and invalid data.
+- Local career record and Egoist levels persist on the Windows user profile: completed-match W/D/L, goals-for/against, and XP-based level progress appear on the player card and full-time results; match XP combines participation, goals, and result bonuses. Training sessions do not award XP. Existing v1 career saves retain their records and start at level 1. The save schema is sanitized and deterministic tests cover migration, rewards, progression and invalid data.
 - Deterministic tests for match/shot rules, replay buffers, keeper prediction, career records and starter roster validity.
 
 ## Verified in this checkout
 
-- `npm test` — 59 deterministic tests pass (match/shot rules, keeper catches and distribution, replay buffer, career record, roster, bot decisions, validated settings, pause-key behavior, HUD reset refresh, browser-default suppression for remapped keys, desktop focus-loss input cleanup and Windows packaging configuration).
+- `npm test` — 62 deterministic tests pass (match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels, roster, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48993973927` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
@@ -32,7 +32,7 @@
 
 ## Not delivered yet
 
-- Authored celebration animations; final MVP, rewards, and XP/ELO calculations.
+- Authored celebration animations; character-specific progression/unlocks, a full reward economy, and competitive ELO calculations.
 - Authored keeper save/dive animation sets and set-piece restarts, richer outfield roles, and more robust tactical passing, marking/interceptions, difficulty-specific bot testing and multiplayer AI synchronization.
 - Roster expansion beyond the three starters (including distinct version progressions), per-character authored ability kits, unlock/progression conditions, 3D preview stage, and alternate kits.
 - Advanced video/graphics/audio settings, accessibility, account saves, XP/ELO/currency/shop/achievements/friends/profiles.

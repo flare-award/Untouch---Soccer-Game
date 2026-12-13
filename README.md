@@ -2,7 +2,7 @@
 
 An unofficial Blue Lock-inspired football game for **Windows 10 and Windows 11 (64-bit PCs)**. The playable Three.js match runs inside a native desktop window packaged with Electron. This project targets desktop PCs; it is **not a phone game**.
 
-The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training with an optional difficulty-selectable practice keeper, match goalkeepers at both ends, three tactical bot difficulties that also tune match-goalkeeper reactions, low-shot goalkeeper claims with team distributions, a match kickoff and goal replay flow, team match-result stats including goalkeeper saves plus a persistent offline career record (wins, draws, losses, and goals), and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
+The current game is a complete local-play vertical slice: 3v3 matches against CPU opponents, selectable player profiles, charged shots and passing, stamina, abilities, training with an optional difficulty-selectable practice keeper, match goalkeepers at both ends, three tactical bot difficulties that also tune match-goalkeeper reactions, low-shot goalkeeper claims with team distributions, a match kickoff and goal replay flow, team match-result stats including goalkeeper saves plus a persistent offline career record with match results, goals, and XP-based Egoist levels, and remappable controls/settings. This is not a player-level progression system. Online play, accounts and unlock progression are not implemented yet.
 
 ## Install and play on Windows
 

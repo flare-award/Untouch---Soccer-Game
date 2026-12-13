@@ -62,6 +62,16 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.doesNotMatch(workflow, /--prerelease/);
 });
 
+test('full-time results grant persistent career XP and display local rank progress', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(html, /id="career-rank"/);
+  assert.match(main, /matchXpEarned=getMatchXpReward\(state\.score\[0\],state\.score\[1\]\)/);
+  assert.match(main, /career=recordCareerMatch\(career,state\.score\[0\],state\.score\[1\]\)/);
+  assert.match(main, /EGOIST LEVEL \$\{careerProgress\.level\}/);
+  assert.match(main, /careerProgress\.progress\*100/);
+});
+
 test('match keepers claim controllable saves and distribute the ball to teammates', async () => {
   const main = await readFile(new URL('src/main.js', root), 'utf8');
   assert.match(main, /shouldKeeperCatch\(\{speed:ball\.velocity\.length\(\),height:ball\.position\.y,contested\}\)/);
