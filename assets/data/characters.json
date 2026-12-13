@@ -347,6 +347,219 @@
         "type": "career-level",
         "level": 4
       }
+    },
+    {
+      "id": "haru-kisaragi-finisher",
+      "characterId": "haru-kisaragi",
+      "name": "Haru Kisaragi",
+      "version": "Limit Break",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 81,
+      "role": "Finisher",
+      "rarity": "Unlockable",
+      "description": "An original penalty-box finisher profile built around high shot power and aerial reach.",
+      "appearance": {
+        "jersey": "#a94150",
+        "hair": "#e7c99f"
+      },
+      "stats": {
+        "speed": 72,
+        "acceleration": 70,
+        "stamina": 82,
+        "shooting": 92,
+        "passing": 64,
+        "dribbling": 68,
+        "ballControl": 74,
+        "defense": 60,
+        "jump": 88
+      },
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 14,
+          "durationSeconds": 4.5,
+          "strengthMultiplier": 0.95,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 11,
+          "durationSeconds": 1.0,
+          "strengthMultiplier": 0.9,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 9,
+          "durationSeconds": 9,
+          "strengthMultiplier": 1.25,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 13,
+          "durationSeconds": 3.5,
+          "strengthMultiplier": 1.0,
+          "status": "original tuned prototype kit"
+        }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 5
+      }
+    },
+    {
+      "id": "shun-mizunaga-shadow-forward",
+      "characterId": "shun-mizunaga",
+      "name": "Shun Mizunaga",
+      "version": "Ghost Run",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 82,
+      "role": "Shadow Forward",
+      "rarity": "Unlockable",
+      "description": "An original off-ball runner who turns pace and close control into dangerous second-wave runs.",
+      "appearance": {
+        "jersey": "#bd6e32",
+        "hair": "#332849"
+      },
+      "stats": {
+        "speed": 91,
+        "acceleration": 93,
+        "stamina": 76,
+        "shooting": 77,
+        "passing": 68,
+        "dribbling": 87,
+        "ballControl": 86,
+        "defense": 46,
+        "jump": 69
+      },
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 13,
+          "durationSeconds": 5,
+          "strengthMultiplier": 0.95,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 7,
+          "durationSeconds": 1.6,
+          "strengthMultiplier": 1.22,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 12,
+          "durationSeconds": 6,
+          "strengthMultiplier": 1.15,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 14,
+          "durationSeconds": 3.5,
+          "strengthMultiplier": 1.0,
+          "status": "original tuned prototype kit"
+        }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 6
+      }
+    },
+    {
+      "id": "kenta-ozora-field-general",
+      "characterId": "kenta-ozora",
+      "name": "Kenta Ozora",
+      "version": "Field General",
+      "arc": "Original Roster",
+      "team": "Egoist Project",
+      "overall": 83,
+      "role": "Box-to-Box",
+      "rarity": "Unlockable",
+      "description": "An original two-way midfielder built to cover ground, win challenges, and keep attacks connected.",
+      "appearance": {
+        "jersey": "#536d9b",
+        "hair": "#2d3945"
+      },
+      "stats": {
+        "speed": 78,
+        "acceleration": 76,
+        "stamina": 92,
+        "shooting": 70,
+        "passing": 84,
+        "dribbling": 72,
+        "ballControl": 78,
+        "defense": 86,
+        "jump": 77
+      },
+      "abilities": [
+        {
+          "key": "R",
+          "id": "field-vision",
+          "name": "Field Vision",
+          "cooldownSeconds": 11,
+          "durationSeconds": 7,
+          "strengthMultiplier": 1.2,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "T",
+          "id": "burst-step",
+          "name": "Burst Step",
+          "cooldownSeconds": 12,
+          "durationSeconds": 0.9,
+          "strengthMultiplier": 0.9,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "F",
+          "id": "curve-drive",
+          "name": "Curve Drive",
+          "cooldownSeconds": 14,
+          "durationSeconds": 5,
+          "strengthMultiplier": 0.88,
+          "status": "original tuned prototype kit"
+        },
+        {
+          "key": "G",
+          "id": "first-touch",
+          "name": "First Touch",
+          "cooldownSeconds": 8,
+          "durationSeconds": 7,
+          "strengthMultiplier": 1.3,
+          "status": "original tuned prototype kit"
+        }
+      ],
+      "icon": null,
+      "model": "procedural-humanoid",
+      "unlock": {
+        "type": "career-level",
+        "level": 7
+      }
     }
   ]
 }
