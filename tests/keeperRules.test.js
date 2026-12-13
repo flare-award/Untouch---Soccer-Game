@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getKeeperSaveReach, isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept } from '../src/keeperRules.js';
+import { chooseKeeperDistributionTarget, getKeeperSaveReach, isKeeperSaveWindow, keeperLevelForDifficulty, predictKeeperIntercept, shouldKeeperCatch } from '../src/keeperRules.js';
 
 test('match keeper level follows the selected Easy, Normal, or Hard bot difficulty', () => {
   assert.equal(keeperLevelForDifficulty(0), 1);
@@ -43,4 +43,23 @@ test('near-side keeper save window respects height, approach direction, line, an
   assert.equal(isKeeperSaveWindow({ x: 3, y: 2, z: -32 }, { z: -12 }, 0, -32, 1), false);
   assert.equal(isKeeperSaveWindow({ x: 1, y: 3.2, z: -32 }, { z: -12 }, 0, -32, 1), false);
   assert.equal(isKeeperSaveWindow({ x: 1, y: 2, z: -32 }, { z: 12 }, 0, -32, 1), false);
+});
+
+test('keepers claim only slow, low, uncontested shots', () => {
+  assert.equal(shouldKeeperCatch({ speed: 7.8, height: 1.1 }), true);
+  assert.equal(shouldKeeperCatch({ speed: 12, height: 1.1 }), false);
+  assert.equal(shouldKeeperCatch({ speed: 7.8, height: 2.1 }), false);
+  assert.equal(shouldKeeperCatch({ speed: 7.8, height: 1.1, contested: true }), false);
+  assert.equal(shouldKeeperCatch({ speed: Infinity, height: 1.1 }), false);
+});
+
+test('keeper distribution favors a forward teammate and mirrors for both ends', () => {
+  const forward = { name: 'forward', position: { x: 0, z: -8 } };
+  const nearer = { name: 'nearer', position: { x: 0, z: -20 } };
+  assert.equal(chooseKeeperDistributionTarget({ keeper: { position: { x: 0, z: -32 } }, teammates: [nearer, forward], attackDirection: 1 }), forward);
+
+  const homeForward = { name: 'home-forward', position: { x: 0, z: 8 } };
+  const homeNearer = { name: 'home-nearer', position: { x: 0, z: 20 } };
+  assert.equal(chooseKeeperDistributionTarget({ keeper: { position: { x: 0, z: 32 } }, teammates: [homeNearer, homeForward], attackDirection: -1 }), homeForward);
+  assert.equal(chooseKeeperDistributionTarget({ keeper: { position: { x: 0, z: 32 } }, teammates: [homeForward], attackDirection: 0 }), null);
 });

@@ -29,3 +29,46 @@ export function isKeeperSaveWindow(position, velocity, keeperX, keeperZ, reach) 
     && position.y <= 3.1
     && Math.abs(position.x - keeperX) <= reach + 0.38;
 }
+
+export function shouldKeeperCatch({ speed, height, contested = false, maxSpeed = 9.5, maxHeight = 1.8 }) {
+  return [speed, height, maxSpeed, maxHeight].every(Number.isFinite)
+    && speed >= 0 && speed <= maxSpeed
+    && height >= 0 && height <= maxHeight
+    && contested === false;
+}
+
+function entityPosition(entity) {
+  return entity?.root?.position ?? entity?.position ?? entity;
+}
+
+export function chooseKeeperDistributionTarget({ keeper, teammates, opponents = [], attackDirection, maxDistance = 40 }) {
+  const origin = entityPosition(keeper);
+  if (!origin || !Number.isFinite(origin.x) || !Number.isFinite(origin.z)
+    || !Array.isArray(teammates) || !Array.isArray(opponents)
+    || !Number.isFinite(attackDirection) || Math.abs(attackDirection) !== 1
+    || !Number.isFinite(maxDistance) || maxDistance <= 0) return null;
+
+  let best = null;
+  let bestScore = -Infinity;
+  for (const teammate of teammates) {
+    const target = entityPosition(teammate);
+    if (!target || !Number.isFinite(target.x) || !Number.isFinite(target.z)) continue;
+    const dx = target.x - origin.x;
+    const dz = target.z - origin.z;
+    const distance = Math.hypot(dx, dz);
+    const forwardProgress = dz * attackDirection;
+    if (distance < 2 || distance > maxDistance || forwardProgress < -2) continue;
+    let nearestOpponent = 12;
+    for (const opponent of opponents) {
+      const defender = entityPosition(opponent);
+      if (!defender || !Number.isFinite(defender.x) || !Number.isFinite(defender.z)) continue;
+      nearestOpponent = Math.min(nearestOpponent, Math.hypot(target.x - defender.x, target.z - defender.z));
+    }
+    const score = forwardProgress * 1.1 + Math.min(nearestOpponent, 12) * .55 - distance * .3;
+    if (score > bestScore) {
+      best = teammate;
+      bestScore = score;
+    }
+  }
+  return best;
+}

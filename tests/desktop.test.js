@@ -62,6 +62,14 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.doesNotMatch(workflow, /--prerelease/);
 });
 
+test('match keepers claim controllable saves and distribute the ball to teammates', async () => {
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  assert.match(main, /shouldKeeperCatch\(\{speed:ball\.velocity\.length\(\),height:ball\.position\.y,contested\}\)/);
+  assert.match(main, /function distributeKeeperBall\(keeper\)/);
+  assert.match(main, /chooseKeeperDistributionTarget\(\{keeper,teammates,opponents,attackDirection\}\)/);
+  assert.match(main, /keeperHoldTimer=1\.05/);
+});
+
 test('live match roster includes outfield tackles and both goalkeepers’ save totals', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
   const main = await readFile(new URL('src/main.js', root), 'utf8');
