@@ -45,6 +45,12 @@ test('settings storage is clamped and invalid duplicate maps safely reset', () =
   assert.deepEqual(reservedCode.bindings, DEFAULT_BINDINGS);
 });
 
+test('reduced motion is a persistent opt-in boolean and defaults off', () => {
+  assert.equal(sanitizeSettings(null).reducedMotion, false);
+  assert.equal(sanitizeSettings({ reducedMotion: true }).reducedMotion, true);
+  assert.equal(sanitizeSettings({ reducedMotion: 'true' }).reducedMotion, false);
+});
+
 test('binding labels are readable', () => {
   assert.equal(formatBinding('KeyW'), 'W');
   assert.equal(formatBinding('Mouse0'), 'LMB');

@@ -232,3 +232,15 @@ test('free training offers a ten-shot challenge with a locally saved personal be
   assert.match(main, /challenge\.goals/);
   assert.match(challenge, /TRAINING_CHALLENGE_SHOT_LIMIT = 10/);
 });
+
+test('reduced motion is available in settings and skips goal replay presentation', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const settings = await readFile(new URL('src/settings.js', root), 'utf8');
+  assert.match(html, /id="reduced-motion-setting"/);
+  assert.match(main, /gameSettings\.reducedMotion/);
+  assert.match(main, /reduced-motion-setting'\)\.addEventListener\('change'/);
+  assert.match(settings, /reducedMotion: source\.reducedMotion === true/);
+  assert.match(main, /if\(gameSettings\.reducedMotion\)\{state\.phase='celebration';state\.phaseTimer=0;finishGoalSequence\(\)/);
+  assert.match(main, /gameSettings\.reducedMotion&&\(state\.phase==='celebration'\|\|state\.phase==='replay'\)/);
+});

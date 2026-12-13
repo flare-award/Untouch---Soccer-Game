@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   bindings: DEFAULT_BINDINGS,
   sensitivity: 1,
   invertY: false,
+  reducedMotion: false,
   fieldOfView: 62,
 });
 
@@ -65,6 +66,7 @@ export function sanitizeSettings(value) {
     bindings: bindingsAreValid ? candidate : { ...DEFAULT_BINDINGS },
     sensitivity: Number.isFinite(source.sensitivity) ? Math.min(2, Math.max(0.4, source.sensitivity)) : DEFAULT_SETTINGS.sensitivity,
     invertY: source.invertY === true,
+    reducedMotion: source.reducedMotion === true,
     fieldOfView: Number.isFinite(source.fieldOfView) ? Math.round(Math.min(90, Math.max(55, source.fieldOfView))) : DEFAULT_SETTINGS.fieldOfView,
   };
 }
