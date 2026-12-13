@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 
@@ -126,6 +126,16 @@ test('Windows CI builds and uploads the installer and portable archive', async (
   assert.match(workflow, /gh release create/);
   assert.match(workflow, /contents: write/);
   assert.doesNotMatch(workflow, /--prerelease/);
+});
+
+test('tagged releases have one publisher so workflows cannot race to create the same release', async () => {
+  const workflowFiles = (await readdir(new URL('.github/workflows/', root))).filter((file) => file.endsWith('.yml') || file.endsWith('.yaml'));
+  const publishers = [];
+  for (const file of workflowFiles) {
+    const contents = await readFile(new URL(`.github/workflows/${file}`, root), 'utf8');
+    if (contents.includes('gh release create')) publishers.push(file);
+  }
+  assert.deepEqual(publishers, ['windows-desktop.yml']);
 });
 
 test('career roster displays locked profiles and refreshes unlocks after earning a level', async () => {

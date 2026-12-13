@@ -30,10 +30,10 @@
 
 ## Verified in this checkout
 
-- `npm test` — 97 deterministic tests pass, including ten-attempt shooting and passing challenge resolution and best-score validation, alongside match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, career backup validation/round trips, sideline and goal-line restart rules, roster, standard gamepad input/dead zones, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration.
+- `npm test` — 98 deterministic tests pass, including ten-attempt shooting and passing challenge resolution and best-score validation, alongside match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, career backup validation/round trips, sideline and goal-line restart rules, roster, standard gamepad input/dead zones, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration.
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
-- Windows Actions run `48993973927` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.
+- Windows Actions run `49097753548` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Validation run `49097753578` also passed tests and the desktop bundle. Only `windows-desktop.yml` publishes releases from version tags, avoiding competing workflows; no beta/Early Access release has been published yet.
 - A signed Windows binary and device-level Windows gameplay/install QA remain outstanding.
 
 ## Not delivered yet

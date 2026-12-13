@@ -5,7 +5,7 @@ This is an **Early Access** build of BLUE LOCK: EGOIST PROJECT. It is published 
 ### Included
 
 - Windows 10/11 x64 desktop application.
-- Offline local 3v3 matches against CPU opponents, training mode, and local settings/career statistics.
+- Offline local 3v3 matches against CPU opponents, training mode with ten-attempt shooting and passing challenges, and local settings/career statistics.
 - NSIS installer and portable ZIP archive attached below.
 
 ### Important limitations
