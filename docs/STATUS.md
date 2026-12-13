@@ -2,6 +2,7 @@
 
 ## Delivered
 
+- Desktop career hub shown at launch with explicit 3v3 match and free-training entry points, current career rank/XP, roster access and settings access; match simulation waits until the player chooses a mode.
 - Three-dimensional small-sided pitch, line markings, goals, stadium silhouette, lighting, ball, and procedural player stand-ins.
 - Windows desktop application shell using Electron with isolated/sandboxed renderer, a single-instance guard, local/offline game assets, and a 64-bit NSIS/portable package configuration.
 - Single-player 3v3 practice match with support positioning, nearest-player ball chase, defensive pressure, forward support reads, and AI carry/pass/shoot decisions.
@@ -24,7 +25,7 @@
 
 ## Verified in this checkout
 
-- `npm test` — 66 deterministic tests pass (match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, roster, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration).
+- `npm test` — 67 deterministic tests pass (match/shot rules, keeper catches/distribution, replay buffer, local career XP/levels and unlocks, roster, bot decisions, validated settings, pause-key behavior, HUD refresh, desktop focus-loss handling and Windows packaging configuration).
 - `node --check src/main.js`, `electron/main.cjs`, `electron/preload.cjs` — syntax checks pass.
 - `npm run build:desktop` — relative-asset desktop bundle succeeds.
 - Windows Actions run `48993973927` passed tests, packaged the x64 NSIS installer and portable ZIP, and uploaded the artifacts. Tag-triggered publication as a standard (non-prerelease) GitHub Early Access Release is now configured but has not yet been exercised.

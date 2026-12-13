@@ -48,6 +48,17 @@ test('desktop build uses relative static asset references and has a Windows icon
   assert.deepEqual(sizes, [16, 32, 48, 256]);
 });
 
+test('desktop boots to a career hub with explicit match, training, roster, and settings entry points', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  for (const id of ['main-menu', 'main-start', 'main-training', 'main-roster', 'main-settings', 'main-career-rank']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(main, /training:false,paused:true,finished:false/);
+  assert.ok(main.includes("$('#main-start').onclick=()=>{$('#main-menu').classList.add('hidden')"));
+  assert.ok(main.includes("$('#main-roster').onclick=()=>openCharacterPicker(true)"));
+  assert.ok(main.includes("$('#main-settings').onclick=()=>openSettings(true)"));
+  assert.ok(main.includes("$('#main-menu').classList.remove('hidden');state.paused=true;animate()"));
+});
+
 test('Windows CI builds and uploads the installer and portable archive', async () => {
   const workflow = await readFile(new URL('.github/workflows/windows-desktop.yml', root), 'utf8');
   assert.match(workflow, /runs-on: windows-latest/);
