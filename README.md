@@ -32,7 +32,7 @@ The installer and portable archive are written to `release/`. To develop the gam
 - **V** switch camera; **hold Tab** to open the match roster and player-stat board
 - The HUD buttons control training, its optional goalkeeper, bot difficulty, and ball reset.
 
-A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied scores enter golden-goal overtime. Goals trigger a replay, and the result screen records your team match stats, including keeper saves. Pause with **Esc** to change mouse sensitivity, invert vertical look, camera FOV, or keyboard/mouse bindings. Preferences remain local to the Windows user account.
+A short team-lineup countdown precedes kickoffs. Matches last six minutes; tied scores enter golden-goal overtime. Goals trigger a replay, and the result screen records your team match stats, including keeper saves. Pause with **Esc** to change mouse sensitivity, invert vertical look, camera FOV, or keyboard/mouse bindings. Preferences remain local to the Windows user account. The main menu can export a JSON career backup (results, XP, and selected player) or import one after confirmation; settings remain local and are not part of the career backup.
 
 ## Repository layout
 

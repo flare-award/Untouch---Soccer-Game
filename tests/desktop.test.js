@@ -74,6 +74,20 @@ test('desktop boots to a career hub with explicit match, training, roster, and s
   assert.ok(main.includes("$('#main-menu').classList.remove('hidden');state.paused=true;animate()"));
 });
 
+
+test('main menu exposes validated career backup export and import', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const main = await readFile(new URL('src/main.js', root), 'utf8');
+  const backup = await readFile(new URL('src/careerBackup.js', root), 'utf8');
+  for (const id of ['career-backup-export', 'career-backup-import', 'career-backup-file', 'career-backup-status']) assert.match(html, new RegExp(`id=\"${id}\"`));
+  assert.match(html, /accept=\"application\/json,\.json\"/);
+  assert.match(main, /serializeCareerBackup\(career,selectedCharacter\.id\)/);
+  assert.match(main, /parseCareerBackup\(await file\.text\(\)\)/);
+  assert.match(main, /window\.confirm\('Replace the career currently saved on this PC/);
+  assert.match(main, /localStorage\.setItem\(careerStorageKey,JSON\.stringify\(restored\.career\)\)/);
+  assert.match(backup, /CAREER_BACKUP_VERSION = 1/);
+});
+
 test('Windows CI builds and uploads the installer and portable archive', async () => {
   const workflow = await readFile(new URL('.github/workflows/windows-desktop.yml', root), 'utf8');
   assert.match(workflow, /runs-on: windows-latest/);
